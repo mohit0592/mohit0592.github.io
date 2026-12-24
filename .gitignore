@@ -1,0 +1,19 @@
+# Strictly gitignored personal / PII / local environment files
+private/
+.venv/
+venv/
+*.env
+.env.*
+.dbt/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+tmp/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
