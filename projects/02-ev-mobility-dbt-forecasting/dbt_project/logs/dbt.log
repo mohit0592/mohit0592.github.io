@@ -1,0 +1,1104 @@
+[0m22:19:06.117106 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013624061FD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013621BB0B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013626AE79D0>]}
+
+
+============================== 22:19:06.160484 | b2c2e4a2-c743-40b6-a67b-098c4b04f939 ==============================
+[0m22:19:06.160484 [info ] [MainThread]: Running with dbt=1.12.8
+[0m22:19:06.163576 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt build --profiles-dir .', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\Consultant\\Desktop\\All Documents\\Antigravity-Projects\\Mohit-Portfolio\\projects\\02-ev-mobility-dbt-forecasting\\dbt_project\\logs'}
+[0m22:19:07.828444 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013626E81810>]}
+[0m22:19:08.181856 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013626F2E030>]}
+[0m22:19:08.250173 [info ] [MainThread]: Registered adapter: duckdb=1.12.0
+[0m22:19:10.218735 [debug] [MainThread]: checksum: d74a6b959a31a4c9af20a2dca04d6e19c0c6e3e6d41a3766c776d535645a6ba9, vars: {}, profile: ev_mobility_dbt, target: dev, version: 1.12.8
+[0m22:19:10.221070 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m22:19:10.222463 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013627148050>]}
+[0m22:19:22.369645 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000136278C7200>]}
+[0m22:19:22.997477 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\manifest.json
+[0m22:19:23.068253 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\semantic_manifest.json
+[0m22:19:23.282589 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\osi_document.json
+[0m22:19:23.537347 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013627A35C50>]}
+[0m22:19:23.539829 [info ] [MainThread]: Found 7 models, 14 data tests, 531 macros
+[0m22:19:23.563018 [info ] [MainThread]: 
+[0m22:19:23.565162 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m22:19:23.566795 [info ] [MainThread]: 
+[0m22:19:23.569465 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m22:19:23.601140 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_ev_mobility'
+[0m22:19:32.253894 [debug] [ThreadPool]: Using duckdb connection "list_ev_mobility"
+[0m22:19:32.255578 [debug] [ThreadPool]: On list_ev_mobility: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "connection_name": "list_ev_mobility"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"ev_mobility"'
+    
+  
+  
+[0m22:19:32.256787 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:19:32.445274 [debug] [ThreadPool]: SQL status: OK in 0.188 seconds
+[0m22:19:32.449779 [debug] [ThreadPool]: On list_ev_mobility: Close
+[0m22:19:32.453925 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_ev_mobility, now create_ev_mobility_main)
+[0m22:19:32.456215 [debug] [ThreadPool]: Creating schema "database: "ev_mobility"
+schema: "main"
+"
+[0m22:19:32.494392 [debug] [ThreadPool]: Using duckdb connection "create_ev_mobility_main"
+[0m22:19:32.496400 [debug] [ThreadPool]: On create_ev_mobility_main: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "connection_name": "create_ev_mobility_main"} */
+select database_name, type from duckdb_databases()
+[0m22:19:32.498090 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m22:19:32.503567 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m22:19:32.509974 [debug] [ThreadPool]: Using duckdb connection "create_ev_mobility_main"
+[0m22:19:32.511733 [debug] [ThreadPool]: On create_ev_mobility_main: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "connection_name": "create_ev_mobility_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='ev_mobility'
+        and type != 'duckdb'
+    
+  
+[0m22:19:32.517839 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m22:19:32.524090 [debug] [ThreadPool]: Using duckdb connection "create_ev_mobility_main"
+[0m22:19:32.525884 [debug] [ThreadPool]: On create_ev_mobility_main: BEGIN
+[0m22:19:32.529523 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m22:19:32.531135 [debug] [ThreadPool]: Using duckdb connection "create_ev_mobility_main"
+[0m22:19:32.532795 [debug] [ThreadPool]: On create_ev_mobility_main: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "connection_name": "create_ev_mobility_main"} */
+
+    
+    
+        create schema if not exists "ev_mobility"."main"
+    
+[0m22:19:32.536384 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m22:19:32.539472 [debug] [ThreadPool]: On create_ev_mobility_main: COMMIT
+[0m22:19:32.540729 [debug] [ThreadPool]: Using duckdb connection "create_ev_mobility_main"
+[0m22:19:32.541852 [debug] [ThreadPool]: On create_ev_mobility_main: COMMIT
+[0m22:19:32.544087 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m22:19:32.545342 [debug] [ThreadPool]: On create_ev_mobility_main: Close
+[0m22:19:32.553393 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_ev_mobility_main'
+[0m22:19:32.571431 [debug] [ThreadPool]: Using duckdb connection "list_ev_mobility_main"
+[0m22:19:32.572811 [debug] [ThreadPool]: On list_ev_mobility_main: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "connection_name": "list_ev_mobility_main"} */
+select
+      'ev_mobility' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'ev_mobility'
+  
+[0m22:19:32.574066 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m22:19:32.595752 [debug] [ThreadPool]: SQL status: OK in 0.021 seconds
+[0m22:19:32.602578 [debug] [ThreadPool]: On list_ev_mobility_main: Close
+[0m22:19:32.606166 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628C82750>]}
+[0m22:19:32.608190 [debug] [MainThread]: Using duckdb connection "master"
+[0m22:19:32.609888 [debug] [MainThread]: On master: BEGIN
+[0m22:19:32.611512 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m22:19:32.613912 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m22:19:32.615180 [debug] [MainThread]: On master: COMMIT
+[0m22:19:32.616744 [debug] [MainThread]: Using duckdb connection "master"
+[0m22:19:32.618006 [debug] [MainThread]: On master: COMMIT
+[0m22:19:32.620135 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m22:19:32.621129 [debug] [MainThread]: On master: Close
+[0m22:19:32.707254 [debug] [Thread-1 (]: Began running node model.ev_mobility_dbt.stg_ev_stations
+[0m22:19:32.709085 [debug] [Thread-2 (]: Began running node model.ev_mobility_dbt.stg_mobility_trips
+[0m22:19:32.710725 [debug] [Thread-3 (]: Began running node model.ev_mobility_dbt.stg_weather_daily
+[0m22:19:32.712463 [info ] [Thread-1 (]: 1 of 21 START sql view model main.stg_ev_stations .............................. [RUN]
+[0m22:19:32.714961 [info ] [Thread-2 (]: 2 of 21 START sql view model main.stg_mobility_trips ........................... [RUN]
+[0m22:19:32.717726 [info ] [Thread-3 (]: 3 of 21 START sql view model main.stg_weather_daily ............................ [RUN]
+[0m22:19:32.721545 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.ev_mobility_dbt.stg_ev_stations'
+[0m22:19:32.724118 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.ev_mobility_dbt.stg_mobility_trips'
+[0m22:19:32.726562 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.ev_mobility_dbt.stg_weather_daily'
+[0m22:19:32.728785 [debug] [Thread-1 (]: Began compiling node model.ev_mobility_dbt.stg_ev_stations
+[0m22:19:32.730899 [debug] [Thread-2 (]: Began compiling node model.ev_mobility_dbt.stg_mobility_trips
+[0m22:19:32.732678 [debug] [Thread-3 (]: Began compiling node model.ev_mobility_dbt.stg_weather_daily
+[0m22:19:32.759697 [debug] [Thread-1 (]: Writing injected SQL for node "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:32.765134 [debug] [Thread-2 (]: Writing injected SQL for node "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:32.770901 [debug] [Thread-3 (]: Writing injected SQL for node "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:32.787696 [debug] [Thread-2 (]: Began executing node model.ev_mobility_dbt.stg_mobility_trips
+[0m22:19:32.794098 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:32.795803 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_mobility_trips"} */
+
+            select database_name, schema_name, table_name, constraint_type, referenced_table
+            from duckdb_constraints()
+            where constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+            
+[0m22:19:32.789815 [debug] [Thread-1 (]: Began executing node model.ev_mobility_dbt.stg_ev_stations
+[0m22:19:32.797526 [debug] [Thread-3 (]: Began executing node model.ev_mobility_dbt.stg_weather_daily
+[0m22:19:32.799405 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m22:19:32.842576 [debug] [Thread-2 (]: SQL status: OK in 0.043 seconds
+[0m22:19:33.076740 [debug] [Thread-2 (]: Writing runtime sql for node "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.079451 [debug] [Thread-1 (]: Writing runtime sql for node "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.082129 [debug] [Thread-3 (]: Writing runtime sql for node "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.097682 [debug] [Thread-1 (]: Using duckdb connection "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.100744 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: BEGIN
+[0m22:19:33.105564 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m22:19:33.103468 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.108299 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: BEGIN
+[0m22:19:33.110110 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.111513 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: BEGIN
+[0m22:19:33.114684 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m22:19:33.112947 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m22:19:33.116909 [debug] [Thread-1 (]: Using duckdb connection "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.119006 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_ev_stations"} */
+
+  
+  create view "ev_mobility"."main"."stg_ev_stations__dbt_tmp" as (
+    SELECT
+    state_code,
+    state_name,
+    primary_metro,
+    CAST(level2_stations AS INTEGER) AS level2_stations,
+    CAST(dc_fast_ports AS INTEGER) AS dc_fast_ports,
+    CAST(registered_evs_k AS DOUBLE) AS registered_evs_k,
+    CAST(avg_daily_ev_trips AS INTEGER) AS avg_daily_ev_trips,
+    data_source
+FROM read_csv_auto('../data/raw/ev_stations.csv', header=true)
+  );
+
+[0m22:19:33.121237 [debug] [Thread-3 (]: SQL status: OK in 0.006 seconds
+[0m22:19:33.125582 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.123640 [debug] [Thread-2 (]: SQL status: OK in 0.014 seconds
+[0m22:19:33.129683 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.127504 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_weather_daily"} */
+
+  
+  create view "ev_mobility"."main"."stg_weather_daily__dbt_tmp" as (
+    SELECT
+    CAST(weather_date AS DATE) AS weather_date,
+    CAST(avg_temp_f AS DOUBLE) AS avg_temp_f,
+    CAST(precip_inches AS DOUBLE) AS precip_inches,
+    CAST(is_extreme_weather AS INTEGER) AS is_extreme_weather
+FROM read_csv_auto('../data/raw/weather_daily.csv', header=true)
+  );
+
+[0m22:19:33.132695 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_mobility_trips"} */
+
+  
+  create view "ev_mobility"."main"."stg_mobility_trips__dbt_tmp" as (
+    SELECT
+    CAST(trip_hour AS TIMESTAMP) AS trip_hour,
+    CAST(trip_date AS DATE) AS trip_date,
+    CAST(hour_of_day AS INTEGER) AS hour_of_day,
+    CAST(day_of_week AS INTEGER) AS day_of_week,
+    CAST(is_weekend AS INTEGER) AS is_weekend,
+    CAST(trip_count AS INTEGER) AS trip_count,
+    CAST(ev_kwh_demand AS DOUBLE) AS ev_kwh_demand,
+    CAST(avg_trip_miles AS DOUBLE) AS avg_trip_miles
+FROM read_csv_auto('../data/raw/mobility_trips.csv', header=true)
+  );
+
+[0m22:19:33.204791 [debug] [Thread-1 (]: SQL status: OK in 0.081 seconds
+[0m22:19:33.234123 [debug] [Thread-1 (]: Using duckdb connection "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.236147 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_ev_stations"} */
+alter view "ev_mobility"."main"."stg_ev_stations__dbt_tmp" rename to "stg_ev_stations"
+[0m22:19:33.242504 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m22:19:33.291930 [debug] [Thread-3 (]: SQL status: OK in 0.157 seconds
+[0m22:19:33.317281 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.319868 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: COMMIT
+[0m22:19:33.323880 [debug] [Thread-1 (]: Using duckdb connection "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.321581 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_weather_daily"} */
+alter view "ev_mobility"."main"."stg_weather_daily__dbt_tmp" rename to "stg_weather_daily"
+[0m22:19:33.325283 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: COMMIT
+[0m22:19:33.329029 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m22:19:33.335302 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: COMMIT
+[0m22:19:33.336998 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.339678 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: COMMIT
+[0m22:19:33.338325 [debug] [Thread-1 (]: SQL status: OK in 0.011 seconds
+[0m22:19:33.361551 [debug] [Thread-1 (]: Using duckdb connection "model.ev_mobility_dbt.stg_ev_stations"
+[0m22:19:33.364547 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_ev_stations"} */
+
+      drop view if exists "ev_mobility"."main"."stg_ev_stations__dbt_backup" cascade
+    
+[0m22:19:33.363058 [debug] [Thread-3 (]: SQL status: OK in 0.022 seconds
+[0m22:19:33.372570 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.stg_weather_daily"
+[0m22:19:33.374968 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_weather_daily"} */
+
+      drop view if exists "ev_mobility"."main"."stg_weather_daily__dbt_backup" cascade
+    
+[0m22:19:33.377172 [debug] [Thread-1 (]: SQL status: OK in 0.011 seconds
+[0m22:19:33.391669 [debug] [Thread-1 (]: On model.ev_mobility_dbt.stg_ev_stations: Close
+[0m22:19:33.393788 [debug] [Thread-3 (]: SQL status: OK in 0.017 seconds
+[0m22:19:33.399700 [debug] [Thread-3 (]: On model.ev_mobility_dbt.stg_weather_daily: Close
+[0m22:19:33.412787 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013627A5D190>]}
+[0m22:19:33.419012 [info ] [Thread-1 (]: 1 of 21 OK created sql view model main.stg_ev_stations ......................... [[32mOK[0m in 0.68s]
+[0m22:19:33.414737 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000136245668E0>]}
+[0m22:19:33.422542 [debug] [Thread-1 (]: Finished running node model.ev_mobility_dbt.stg_ev_stations
+[0m22:19:33.425163 [info ] [Thread-3 (]: 3 of 21 OK created sql view model main.stg_weather_daily ....................... [[32mOK[0m in 0.68s]
+[0m22:19:33.428769 [debug] [Thread-3 (]: Finished running node model.ev_mobility_dbt.stg_weather_daily
+[0m22:19:33.430972 [debug] [Thread-1 (]: Began running node test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6
+[0m22:19:33.435200 [debug] [Thread-4 (]: Began running node test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98
+[0m22:19:33.437093 [debug] [Thread-3 (]: Began running node test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7
+[0m22:19:33.438355 [info ] [Thread-1 (]: 5 of 21 START test not_null_stg_ev_stations_state_code ......................... [RUN]
+[0m22:19:33.439584 [info ] [Thread-4 (]: 4 of 21 START test not_null_stg_ev_stations_dc_fast_ports ...................... [RUN]
+[0m22:19:33.440774 [info ] [Thread-3 (]: 6 of 21 START test unique_stg_ev_stations_state_code ........................... [RUN]
+[0m22:19:33.442155 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.stg_ev_stations, now test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6)
+[0m22:19:33.445576 [debug] [Thread-1 (]: Began compiling node test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6
+[0m22:19:33.444648 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.stg_weather_daily, now test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7)
+[0m22:19:33.443587 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98'
+[0m22:19:33.496977 [debug] [Thread-3 (]: Began compiling node test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7
+[0m22:19:33.522151 [debug] [Thread-1 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6"
+[0m22:19:33.524502 [debug] [Thread-4 (]: Began compiling node test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98
+[0m22:19:33.561700 [debug] [Thread-2 (]: SQL status: OK in 0.426 seconds
+[0m22:19:33.571357 [debug] [Thread-3 (]: Writing injected SQL for node "test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7"
+[0m22:19:33.614067 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.617607 [debug] [Thread-4 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98"
+[0m22:19:33.620586 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_mobility_trips"} */
+alter view "ev_mobility"."main"."stg_mobility_trips__dbt_tmp" rename to "stg_mobility_trips"
+[0m22:19:33.623193 [debug] [Thread-1 (]: Began executing node test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6
+[0m22:19:33.638784 [debug] [Thread-3 (]: Began executing node test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7
+[0m22:19:33.715664 [debug] [Thread-3 (]: Writing runtime sql for node "test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7"
+[0m22:19:33.717790 [debug] [Thread-2 (]: SQL status: OK in 0.095 seconds
+[0m22:19:33.727435 [debug] [Thread-1 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6"
+[0m22:19:33.734115 [debug] [Thread-4 (]: Began executing node test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98
+[0m22:19:33.745150 [debug] [Thread-4 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98"
+[0m22:19:33.736800 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: COMMIT
+[0m22:19:33.748000 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.750871 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: COMMIT
+[0m22:19:33.753615 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7"
+[0m22:19:33.755691 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7: BEGIN
+[0m22:19:33.757733 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:33.760199 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6"
+[0m22:19:33.762168 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6: BEGIN
+[0m22:19:33.765533 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:19:33.767792 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98"
+[0m22:19:33.763914 [debug] [Thread-3 (]: SQL status: OK in 0.006 seconds
+[0m22:19:33.770074 [debug] [Thread-2 (]: SQL status: OK in 0.017 seconds
+[0m22:19:33.771942 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98: BEGIN
+[0m22:19:33.774137 [debug] [Thread-1 (]: SQL status: OK in 0.008 seconds
+[0m22:19:33.776173 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7"
+[0m22:19:33.785413 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.stg_mobility_trips"
+[0m22:19:33.787680 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m22:19:33.789768 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6"
+[0m22:19:33.791965 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    state_code as unique_field,
+    count(*) as n_records
+
+from "ev_mobility"."main"."stg_ev_stations"
+where state_code is not null
+group by state_code
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:33.794155 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.stg_mobility_trips"} */
+
+      drop view if exists "ev_mobility"."main"."stg_mobility_trips__dbt_backup" cascade
+    
+[0m22:19:33.796844 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select state_code
+from "ev_mobility"."main"."stg_ev_stations"
+where state_code is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:33.799415 [debug] [Thread-4 (]: SQL status: OK in 0.012 seconds
+[0m22:19:33.802126 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98"
+[0m22:19:33.803781 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select dc_fast_ports
+from "ev_mobility"."main"."stg_ev_stations"
+where dc_fast_ports is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:33.805332 [debug] [Thread-2 (]: SQL status: OK in 0.004 seconds
+[0m22:19:33.810114 [debug] [Thread-2 (]: On model.ev_mobility_dbt.stg_mobility_trips: Close
+[0m22:19:33.812658 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628E7F250>]}
+[0m22:19:33.816430 [info ] [Thread-2 (]: 2 of 21 OK created sql view model main.stg_mobility_trips ...................... [[32mOK[0m in 1.09s]
+[0m22:19:33.819682 [debug] [Thread-2 (]: Finished running node model.ev_mobility_dbt.stg_mobility_trips
+[0m22:19:33.822738 [debug] [Thread-2 (]: Began running node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882
+[0m22:19:33.824823 [info ] [Thread-2 (]: 7 of 21 START test not_null_stg_mobility_trips_trip_count ...................... [RUN]
+[0m22:19:33.827269 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.stg_mobility_trips, now test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882)
+[0m22:19:33.829729 [debug] [Thread-2 (]: Began compiling node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882
+[0m22:19:33.860405 [debug] [Thread-3 (]: SQL status: OK in 0.061 seconds
+[0m22:19:33.866505 [debug] [Thread-2 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882"
+[0m22:19:33.862100 [debug] [Thread-4 (]: SQL status: OK in 0.055 seconds
+[0m22:19:33.868250 [debug] [Thread-1 (]: SQL status: OK in 0.066 seconds
+[0m22:19:33.889577 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7: ROLLBACK
+[0m22:19:33.893686 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98: ROLLBACK
+[0m22:19:33.900340 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6: ROLLBACK
+[0m22:19:33.903307 [debug] [Thread-2 (]: Began executing node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882
+[0m22:19:33.910351 [debug] [Thread-2 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882"
+[0m22:19:33.913733 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6: Close
+[0m22:19:33.911868 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98: Close
+[0m22:19:33.915988 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7: Close
+[0m22:19:33.918723 [info ] [Thread-1 (]: 5 of 21 PASS not_null_stg_ev_stations_state_code ............................... [[32mPASS[0m in 0.48s]
+[0m22:19:33.925467 [debug] [Thread-1 (]: Finished running node test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6
+[0m22:19:33.921585 [info ] [Thread-4 (]: 4 of 21 PASS not_null_stg_ev_stations_dc_fast_ports ............................ [[32mPASS[0m in 0.48s]
+[0m22:19:33.928037 [debug] [Thread-1 (]: Began running node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943
+[0m22:19:33.930727 [info ] [Thread-3 (]: 6 of 21 PASS unique_stg_ev_stations_state_code ................................. [[32mPASS[0m in 0.49s]
+[0m22:19:33.934129 [debug] [Thread-4 (]: Finished running node test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98
+[0m22:19:33.935705 [debug] [Thread-2 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882"
+[0m22:19:33.937249 [info ] [Thread-1 (]: 8 of 21 START test not_null_stg_mobility_trips_trip_hour ....................... [RUN]
+[0m22:19:33.939746 [debug] [Thread-3 (]: Finished running node test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7
+[0m22:19:33.941517 [debug] [Thread-4 (]: Began running node test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c
+[0m22:19:33.943222 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882: BEGIN
+[0m22:19:33.945051 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_stg_ev_stations_state_code.b8505fe2e6, now test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943)
+[0m22:19:33.947717 [debug] [Thread-3 (]: Began running node model.ev_mobility_dbt.int_ev_metro_density
+[0m22:19:33.949946 [info ] [Thread-4 (]: 9 of 21 START test unique_stg_mobility_trips_trip_hour ......................... [RUN]
+[0m22:19:33.951862 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:19:33.953459 [debug] [Thread-1 (]: Began compiling node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943
+[0m22:19:33.956111 [info ] [Thread-3 (]: 10 of 21 START sql view model main.int_ev_metro_density ........................ [RUN]
+[0m22:19:33.958727 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_stg_ev_stations_dc_fast_ports.cf7707ff98, now test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c)
+[0m22:19:33.988476 [debug] [Thread-4 (]: Began compiling node test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c
+[0m22:19:33.985950 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.unique_stg_ev_stations_state_code.c09aac61b7, now model.ev_mobility_dbt.int_ev_metro_density)
+[0m22:19:33.989895 [debug] [Thread-2 (]: SQL status: OK in 0.038 seconds
+[0m22:19:33.984890 [debug] [Thread-1 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943"
+[0m22:19:34.022843 [debug] [Thread-4 (]: Writing injected SQL for node "test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c"
+[0m22:19:34.024395 [debug] [Thread-3 (]: Began compiling node model.ev_mobility_dbt.int_ev_metro_density
+[0m22:19:34.026023 [debug] [Thread-2 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882"
+[0m22:19:34.033805 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_count
+from "ev_mobility"."main"."stg_mobility_trips"
+where trip_count is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:34.039925 [debug] [Thread-3 (]: Writing injected SQL for node "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.042280 [debug] [Thread-1 (]: Began executing node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943
+[0m22:19:34.044156 [debug] [Thread-4 (]: Began executing node test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c
+[0m22:19:34.061821 [debug] [Thread-1 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943"
+[0m22:19:34.092892 [debug] [Thread-4 (]: Writing runtime sql for node "test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c"
+[0m22:19:34.128202 [debug] [Thread-3 (]: Began executing node model.ev_mobility_dbt.int_ev_metro_density
+[0m22:19:34.166393 [debug] [Thread-3 (]: Writing runtime sql for node "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.167841 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c"
+[0m22:19:34.168583 [debug] [Thread-4 (]: On test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c: BEGIN
+[0m22:19:34.178172 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:19:34.179871 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943"
+[0m22:19:34.181183 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.184095 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943: BEGIN
+[0m22:19:34.187019 [debug] [Thread-4 (]: SQL status: OK in 0.017 seconds
+[0m22:19:34.188554 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: BEGIN
+[0m22:19:34.190482 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:19:34.191223 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c"
+[0m22:19:34.197059 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:34.213050 [debug] [Thread-4 (]: On test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    trip_hour as unique_field,
+    count(*) as n_records
+
+from "ev_mobility"."main"."stg_mobility_trips"
+where trip_hour is not null
+group by trip_hour
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:34.216200 [debug] [Thread-1 (]: SQL status: OK in 0.025 seconds
+[0m22:19:34.218185 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943"
+[0m22:19:34.220517 [debug] [Thread-3 (]: SQL status: OK in 0.023 seconds
+[0m22:19:34.228902 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.226606 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_hour
+from "ev_mobility"."main"."stg_mobility_trips"
+where trip_hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:34.231586 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_ev_metro_density"} */
+
+  
+  create view "ev_mobility"."main"."int_ev_metro_density__dbt_tmp" as (
+    SELECT
+    state_code,
+    state_name,
+    primary_metro,
+    level2_stations,
+    dc_fast_ports,
+    (level2_stations + dc_fast_ports) AS total_charging_ports,
+    registered_evs_k,
+    avg_daily_ev_trips,
+    ROUND(CASE
+        WHEN dc_fast_ports IS NULL OR dc_fast_ports = 0 THEN 0.0
+        ELSE CAST(registered_evs_k * 1000.0 AS DOUBLE) / CAST(dc_fast_ports AS DOUBLE)
+    END, 1) AS evs_per_dc_fast_port,
+    ROUND(CASE
+        WHEN dc_fast_ports IS NULL OR dc_fast_ports = 0 THEN 0.0
+        ELSE CAST(avg_daily_ev_trips AS DOUBLE) / CAST(dc_fast_ports AS DOUBLE)
+    END, 2) AS daily_trips_per_dc_fast_port,
+    data_source
+FROM "ev_mobility"."main"."stg_ev_stations"
+  );
+
+[0m22:19:34.251690 [debug] [Thread-3 (]: SQL status: OK in 0.017 seconds
+[0m22:19:34.255850 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.256529 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_ev_metro_density"} */
+alter view "ev_mobility"."main"."int_ev_metro_density__dbt_tmp" rename to "int_ev_metro_density"
+[0m22:19:34.258331 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m22:19:34.267007 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: COMMIT
+[0m22:19:34.268284 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.270833 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: COMMIT
+[0m22:19:34.275435 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m22:19:34.283806 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.int_ev_metro_density"
+[0m22:19:34.285795 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_ev_metro_density"} */
+
+      drop view if exists "ev_mobility"."main"."int_ev_metro_density__dbt_backup" cascade
+    
+[0m22:19:34.287887 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m22:19:34.293508 [debug] [Thread-3 (]: On model.ev_mobility_dbt.int_ev_metro_density: Close
+[0m22:19:34.296114 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628D421D0>]}
+[0m22:19:34.297375 [info ] [Thread-3 (]: 10 of 21 OK created sql view model main.int_ev_metro_density ................... [[32mOK[0m in 0.31s]
+[0m22:19:34.299132 [debug] [Thread-3 (]: Finished running node model.ev_mobility_dbt.int_ev_metro_density
+[0m22:19:34.301391 [debug] [Thread-3 (]: Began running node model.ev_mobility_dbt.mart_ev_expansion_priority
+[0m22:19:34.303925 [info ] [Thread-3 (]: 11 of 21 START sql table model main.mart_ev_expansion_priority ................. [RUN]
+[0m22:19:34.306331 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.int_ev_metro_density, now model.ev_mobility_dbt.mart_ev_expansion_priority)
+[0m22:19:34.308261 [debug] [Thread-3 (]: Began compiling node model.ev_mobility_dbt.mart_ev_expansion_priority
+[0m22:19:34.319141 [debug] [Thread-3 (]: Writing injected SQL for node "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:34.325308 [debug] [Thread-3 (]: Began executing node model.ev_mobility_dbt.mart_ev_expansion_priority
+[0m22:19:34.554870 [debug] [Thread-2 (]: SQL status: OK in 0.513 seconds
+[0m22:19:34.602925 [debug] [Thread-1 (]: SQL status: OK in 0.369 seconds
+[0m22:19:34.610345 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882: ROLLBACK
+[0m22:19:34.649368 [debug] [Thread-4 (]: SQL status: OK in 0.432 seconds
+[0m22:19:34.684528 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882: Close
+[0m22:19:34.714500 [info ] [Thread-2 (]: 7 of 21 PASS not_null_stg_mobility_trips_trip_count ............................ [[32mPASS[0m in 0.89s]
+[0m22:19:34.717391 [debug] [Thread-3 (]: Writing runtime sql for node "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:34.723049 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943: ROLLBACK
+[0m22:19:34.725982 [debug] [Thread-2 (]: Finished running node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882
+[0m22:19:34.735819 [debug] [Thread-4 (]: On test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c: ROLLBACK
+[0m22:19:34.737919 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943: Close
+[0m22:19:34.743768 [debug] [Thread-4 (]: On test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c: Close
+[0m22:19:34.751908 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:34.754709 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: BEGIN
+[0m22:19:34.740657 [info ] [Thread-1 (]: 8 of 21 PASS not_null_stg_mobility_trips_trip_hour ............................. [[32mPASS[0m in 0.80s]
+[0m22:19:34.769161 [debug] [Thread-1 (]: Finished running node test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943
+[0m22:19:34.756892 [info ] [Thread-4 (]: 9 of 21 PASS unique_stg_mobility_trips_trip_hour ............................... [[32mPASS[0m in 0.80s]
+[0m22:19:34.758544 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:34.775494 [debug] [Thread-4 (]: Finished running node test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c
+[0m22:19:34.785502 [debug] [Thread-3 (]: SQL status: OK in 0.027 seconds
+[0m22:19:34.790524 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:34.788340 [debug] [Thread-2 (]: Began running node model.ev_mobility_dbt.int_hourly_mobility_weather
+[0m22:19:34.793529 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_ev_expansion_priority"} */
+
+    
+
+    create  table
+      "ev_mobility"."main"."mart_ev_expansion_priority__dbt_tmp"
+  
+    
+    as (
+      SELECT
+    state_code,
+    state_name,
+    primary_metro,
+    level2_stations,
+    dc_fast_ports,
+    total_charging_ports,
+    registered_evs_k,
+    avg_daily_ev_trips,
+    evs_per_dc_fast_port,
+    daily_trips_per_dc_fast_port,
+    ROUND(
+        (evs_per_dc_fast_port / NULLIF(MAX(evs_per_dc_fast_port) OVER (), 0)) * 60.0
+        + (daily_trips_per_dc_fast_port / NULLIF(MAX(daily_trips_per_dc_fast_port) OVER (), 0)) * 40.0,
+        1
+    ) AS expansion_priority_score,
+    data_source
+FROM "ev_mobility"."main"."int_ev_metro_density"
+ORDER BY expansion_priority_score DESC
+    );
+    
+  
+[0m22:19:34.796538 [info ] [Thread-2 (]: 12 of 21 START sql view model main.int_hourly_mobility_weather ................. [RUN]
+[0m22:19:34.800127 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_count.94d2164882, now model.ev_mobility_dbt.int_hourly_mobility_weather)
+[0m22:19:34.804116 [debug] [Thread-2 (]: Began compiling node model.ev_mobility_dbt.int_hourly_mobility_weather
+[0m22:19:34.823116 [debug] [Thread-2 (]: Writing injected SQL for node "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:34.834179 [debug] [Thread-2 (]: Began executing node model.ev_mobility_dbt.int_hourly_mobility_weather
+[0m22:19:34.869525 [debug] [Thread-2 (]: Writing runtime sql for node "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:34.875519 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:34.881000 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: BEGIN
+[0m22:19:34.886787 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:19:34.892121 [debug] [Thread-2 (]: SQL status: OK in 0.007 seconds
+[0m22:19:34.895049 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:34.897413 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_hourly_mobility_weather"} */
+
+  
+  create view "ev_mobility"."main"."int_hourly_mobility_weather__dbt_tmp" as (
+    SELECT
+    m.trip_hour,
+    m.trip_date,
+    m.hour_of_day,
+    m.day_of_week,
+    m.is_weekend,
+    m.trip_count,
+    m.ev_kwh_demand,
+    m.avg_trip_miles,
+    w.avg_temp_f,
+    w.precip_inches,
+    w.is_extreme_weather
+FROM "ev_mobility"."main"."stg_mobility_trips" m
+LEFT JOIN "ev_mobility"."main"."stg_weather_daily" w
+    ON m.trip_date = w.weather_date
+  );
+
+[0m22:19:34.949830 [debug] [Thread-3 (]: SQL status: OK 11 in 0.150 seconds
+[0m22:19:34.969713 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:34.972212 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_ev_expansion_priority"} */
+alter table "ev_mobility"."main"."mart_ev_expansion_priority__dbt_tmp" rename to "mart_ev_expansion_priority"
+[0m22:19:34.979118 [debug] [Thread-3 (]: SQL status: OK in 0.004 seconds
+[0m22:19:35.038033 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: COMMIT
+[0m22:19:35.040330 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:35.042092 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: COMMIT
+[0m22:19:35.049610 [debug] [Thread-3 (]: SQL status: OK in 0.005 seconds
+[0m22:19:35.057035 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_ev_expansion_priority"
+[0m22:19:35.059297 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_ev_expansion_priority"} */
+
+      drop table if exists "ev_mobility"."main"."mart_ev_expansion_priority__dbt_backup" cascade
+    
+[0m22:19:35.063406 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m22:19:35.070133 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_ev_expansion_priority: Close
+[0m22:19:35.073268 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628AE7000>]}
+[0m22:19:35.076078 [info ] [Thread-3 (]: 11 of 21 OK created sql table model main.mart_ev_expansion_priority ............ [[32mOK 11[0m in 0.77s]
+[0m22:19:35.079301 [debug] [Thread-3 (]: Finished running node model.ev_mobility_dbt.mart_ev_expansion_priority
+[0m22:19:35.083377 [debug] [Thread-3 (]: Began running node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19
+[0m22:19:35.085868 [debug] [Thread-1 (]: Began running node test.ev_mobility_dbt.assert_valid_ev_utilization
+[0m22:19:35.088101 [debug] [Thread-4 (]: Began running node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a
+[0m22:19:35.090320 [info ] [Thread-3 (]: 15 of 21 START test not_null_mart_ev_expansion_priority_state_code ............. [RUN]
+[0m22:19:35.092291 [info ] [Thread-1 (]: 13 of 21 START test assert_valid_ev_utilization ................................ [RUN]
+[0m22:19:35.095060 [info ] [Thread-4 (]: 14 of 21 START test not_null_mart_ev_expansion_priority_expansion_priority_score  [RUN]
+[0m22:19:35.101023 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.mart_ev_expansion_priority, now test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19)
+[0m22:19:35.103777 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_stg_mobility_trips_trip_hour.9247bdb943, now test.ev_mobility_dbt.assert_valid_ev_utilization)
+[0m22:19:35.105577 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.unique_stg_mobility_trips_trip_hour.ca9631b56c, now test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a)
+[0m22:19:35.107231 [debug] [Thread-3 (]: Began compiling node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19
+[0m22:19:35.109747 [debug] [Thread-1 (]: Began compiling node test.ev_mobility_dbt.assert_valid_ev_utilization
+[0m22:19:35.112057 [debug] [Thread-4 (]: Began compiling node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a
+[0m22:19:35.148126 [debug] [Thread-3 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19"
+[0m22:19:35.155712 [debug] [Thread-1 (]: Writing injected SQL for node "test.ev_mobility_dbt.assert_valid_ev_utilization"
+[0m22:19:35.190398 [debug] [Thread-4 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a"
+[0m22:19:35.195420 [debug] [Thread-3 (]: Began executing node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19
+[0m22:19:35.203830 [debug] [Thread-3 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19"
+[0m22:19:35.207645 [debug] [Thread-1 (]: Began executing node test.ev_mobility_dbt.assert_valid_ev_utilization
+[0m22:19:35.209347 [debug] [Thread-4 (]: Began executing node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a
+[0m22:19:35.224382 [debug] [Thread-4 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a"
+[0m22:19:35.226061 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19"
+[0m22:19:35.217137 [debug] [Thread-1 (]: Writing runtime sql for node "test.ev_mobility_dbt.assert_valid_ev_utilization"
+[0m22:19:35.228221 [debug] [Thread-3 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19: BEGIN
+[0m22:19:35.230630 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:35.235573 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a"
+[0m22:19:35.237690 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a: BEGIN
+[0m22:19:35.239379 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:19:35.241444 [debug] [Thread-3 (]: SQL status: OK in 0.011 seconds
+[0m22:19:35.243687 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19"
+[0m22:19:35.245827 [debug] [Thread-3 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select state_code
+from "ev_mobility"."main"."mart_ev_expansion_priority"
+where state_code is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:35.248759 [debug] [Thread-4 (]: SQL status: OK in 0.009 seconds
+[0m22:19:35.251686 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a"
+[0m22:19:35.253753 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select expansion_priority_score
+from "ev_mobility"."main"."mart_ev_expansion_priority"
+where expansion_priority_score is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:35.255840 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.assert_valid_ev_utilization"
+[0m22:19:35.257773 [debug] [Thread-1 (]: On test.ev_mobility_dbt.assert_valid_ev_utilization: BEGIN
+[0m22:19:35.259278 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:19:35.261780 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m22:19:35.262868 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.assert_valid_ev_utilization"
+[0m22:19:35.264346 [debug] [Thread-1 (]: On test.ev_mobility_dbt.assert_valid_ev_utilization: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.assert_valid_ev_utilization"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT *
+FROM "ev_mobility"."main"."mart_ev_expansion_priority"
+WHERE expansion_priority_score <= 0 OR evs_per_dc_fast_port <= 0
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:35.273929 [debug] [Thread-4 (]: SQL status: OK in 0.016 seconds
+[0m22:19:35.275677 [debug] [Thread-3 (]: SQL status: OK in 0.027 seconds
+[0m22:19:35.277300 [debug] [Thread-1 (]: SQL status: OK in 0.010 seconds
+[0m22:19:35.286726 [debug] [Thread-3 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19: ROLLBACK
+[0m22:19:35.292215 [debug] [Thread-1 (]: On test.ev_mobility_dbt.assert_valid_ev_utilization: ROLLBACK
+[0m22:19:35.296651 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a: ROLLBACK
+[0m22:19:35.300283 [debug] [Thread-3 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19: Close
+[0m22:19:35.302224 [debug] [Thread-1 (]: On test.ev_mobility_dbt.assert_valid_ev_utilization: Close
+[0m22:19:35.306525 [debug] [Thread-4 (]: On test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a: Close
+[0m22:19:35.304611 [info ] [Thread-3 (]: 15 of 21 PASS not_null_mart_ev_expansion_priority_state_code ................... [[32mPASS[0m in 0.20s]
+[0m22:19:35.308472 [info ] [Thread-1 (]: 13 of 21 PASS assert_valid_ev_utilization ...................................... [[32mPASS[0m in 0.20s]
+[0m22:19:35.318053 [debug] [Thread-1 (]: Finished running node test.ev_mobility_dbt.assert_valid_ev_utilization
+[0m22:19:35.311793 [info ] [Thread-4 (]: 14 of 21 PASS not_null_mart_ev_expansion_priority_expansion_priority_score ..... [[32mPASS[0m in 0.21s]
+[0m22:19:35.313397 [debug] [Thread-3 (]: Finished running node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19
+[0m22:19:35.320161 [debug] [Thread-1 (]: Began running node test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60
+[0m22:19:35.325985 [info ] [Thread-1 (]: 16 of 21 START test unique_mart_ev_expansion_priority_state_code ............... [RUN]
+[0m22:19:35.323130 [debug] [Thread-4 (]: Finished running node test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a
+[0m22:19:35.330719 [debug] [Thread-2 (]: SQL status: OK in 0.427 seconds
+[0m22:19:35.328154 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.assert_valid_ev_utilization, now test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60)
+[0m22:19:35.343015 [debug] [Thread-1 (]: Began compiling node test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60
+[0m22:19:35.341131 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:35.384469 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_hourly_mobility_weather"} */
+alter view "ev_mobility"."main"."int_hourly_mobility_weather__dbt_tmp" rename to "int_hourly_mobility_weather"
+[0m22:19:35.382259 [debug] [Thread-1 (]: Writing injected SQL for node "test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60"
+[0m22:19:35.388226 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m22:19:35.395365 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: COMMIT
+[0m22:19:35.397858 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:35.400576 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: COMMIT
+[0m22:19:35.403526 [debug] [Thread-1 (]: Began executing node test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60
+[0m22:19:35.410749 [debug] [Thread-1 (]: Writing runtime sql for node "test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60"
+[0m22:19:35.417169 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60"
+[0m22:19:35.418969 [debug] [Thread-1 (]: On test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60: BEGIN
+[0m22:19:35.420298 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:19:35.421901 [debug] [Thread-2 (]: SQL status: OK in 0.016 seconds
+[0m22:19:35.429658 [debug] [Thread-2 (]: Using duckdb connection "model.ev_mobility_dbt.int_hourly_mobility_weather"
+[0m22:19:35.431812 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.int_hourly_mobility_weather"} */
+
+      drop view if exists "ev_mobility"."main"."int_hourly_mobility_weather__dbt_backup" cascade
+    
+[0m22:19:35.434467 [debug] [Thread-1 (]: SQL status: OK in 0.014 seconds
+[0m22:19:35.436641 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60"
+[0m22:19:35.438949 [debug] [Thread-1 (]: On test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    state_code as unique_field,
+    count(*) as n_records
+
+from "ev_mobility"."main"."mart_ev_expansion_priority"
+where state_code is not null
+group by state_code
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:35.440947 [debug] [Thread-2 (]: SQL status: OK in 0.007 seconds
+[0m22:19:35.448342 [debug] [Thread-2 (]: On model.ev_mobility_dbt.int_hourly_mobility_weather: Close
+[0m22:19:35.452694 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628F33950>]}
+[0m22:19:35.455711 [info ] [Thread-2 (]: 12 of 21 OK created sql view model main.int_hourly_mobility_weather ............ [[32mOK[0m in 0.65s]
+[0m22:19:35.458436 [debug] [Thread-2 (]: Finished running node model.ev_mobility_dbt.int_hourly_mobility_weather
+[0m22:19:35.460037 [debug] [Thread-1 (]: SQL status: OK in 0.019 seconds
+[0m22:19:35.463139 [debug] [Thread-3 (]: Began running node model.ev_mobility_dbt.mart_mobility_demand_features
+[0m22:19:35.466593 [info ] [Thread-3 (]: 17 of 21 START sql table model main.mart_mobility_demand_features .............. [RUN]
+[0m22:19:35.475894 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_state_code.afa6daab19, now model.ev_mobility_dbt.mart_mobility_demand_features)
+[0m22:19:35.473550 [debug] [Thread-1 (]: On test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60: ROLLBACK
+[0m22:19:35.478109 [debug] [Thread-3 (]: Began compiling node model.ev_mobility_dbt.mart_mobility_demand_features
+[0m22:19:35.488166 [debug] [Thread-3 (]: Writing injected SQL for node "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.489999 [debug] [Thread-1 (]: On test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60: Close
+[0m22:19:35.493115 [info ] [Thread-1 (]: 16 of 21 PASS unique_mart_ev_expansion_priority_state_code ..................... [[32mPASS[0m in 0.16s]
+[0m22:19:35.495893 [debug] [Thread-1 (]: Finished running node test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60
+[0m22:19:35.498600 [debug] [Thread-3 (]: Began executing node model.ev_mobility_dbt.mart_mobility_demand_features
+[0m22:19:35.512423 [debug] [Thread-3 (]: Writing runtime sql for node "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.518158 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.519727 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: BEGIN
+[0m22:19:35.521021 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:35.523368 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m22:19:35.525032 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.526408 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_mobility_demand_features"} */
+
+    
+
+    create  table
+      "ev_mobility"."main"."mart_mobility_demand_features__dbt_tmp"
+  
+    
+    as (
+      SELECT
+    trip_hour,
+    trip_date,
+    hour_of_day,
+    day_of_week,
+    is_weekend,
+    trip_count,
+    ev_kwh_demand,
+    avg_trip_miles,
+    avg_temp_f,
+    precip_inches,
+    is_extreme_weather,
+    LAG(trip_count, 1) OVER (ORDER BY trip_hour) AS lag_1h_trips,
+    LAG(trip_count, 24) OVER (ORDER BY trip_hour) AS lag_24h_trips,
+    LAG(trip_count, 168) OVER (ORDER BY trip_hour) AS lag_168h_trips,
+    AVG(trip_count) OVER (ORDER BY trip_hour ROWS BETWEEN 24 PRECEDING AND 1 PRECEDING) AS rolling_24h_avg_trips
+FROM "ev_mobility"."main"."int_hourly_mobility_weather"
+ORDER BY trip_hour
+    );
+    
+  
+[0m22:19:35.928922 [debug] [Thread-3 (]: SQL status: OK 4320 in 0.401 seconds
+[0m22:19:35.943091 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.945146 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_mobility_demand_features"} */
+alter table "ev_mobility"."main"."mart_mobility_demand_features__dbt_tmp" rename to "mart_mobility_demand_features"
+[0m22:19:35.949952 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m22:19:35.955416 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: COMMIT
+[0m22:19:35.957150 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.958836 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: COMMIT
+[0m22:19:35.971999 [debug] [Thread-3 (]: SQL status: OK in 0.012 seconds
+[0m22:19:35.978748 [debug] [Thread-3 (]: Using duckdb connection "model.ev_mobility_dbt.mart_mobility_demand_features"
+[0m22:19:35.981046 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "model.ev_mobility_dbt.mart_mobility_demand_features"} */
+
+      drop table if exists "ev_mobility"."main"."mart_mobility_demand_features__dbt_backup" cascade
+    
+[0m22:19:35.985622 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m22:19:35.992645 [debug] [Thread-3 (]: On model.ev_mobility_dbt.mart_mobility_demand_features: Close
+[0m22:19:35.995611 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'b2c2e4a2-c743-40b6-a67b-098c4b04f939', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628F30C50>]}
+[0m22:19:35.999317 [info ] [Thread-3 (]: 17 of 21 OK created sql table model main.mart_mobility_demand_features ......... [[32mOK 4320[0m in 0.52s]
+[0m22:19:36.002583 [debug] [Thread-3 (]: Finished running node model.ev_mobility_dbt.mart_mobility_demand_features
+[0m22:19:36.005680 [debug] [Thread-1 (]: Began running node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb
+[0m22:19:36.007861 [debug] [Thread-2 (]: Began running node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c
+[0m22:19:36.009991 [debug] [Thread-3 (]: Began running node test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d
+[0m22:19:36.012124 [debug] [Thread-4 (]: Began running node test.ev_mobility_dbt.assert_non_negative_demand
+[0m22:19:36.014697 [info ] [Thread-1 (]: 20 of 21 START test not_null_mart_mobility_demand_features_trip_hour ........... [RUN]
+[0m22:19:36.018662 [info ] [Thread-2 (]: 19 of 21 START test not_null_mart_mobility_demand_features_trip_count .......... [RUN]
+[0m22:19:36.021232 [info ] [Thread-3 (]: 21 of 21 START test unique_mart_mobility_demand_features_trip_hour ............. [RUN]
+[0m22:19:36.023749 [info ] [Thread-4 (]: 18 of 21 START test assert_non_negative_demand ................................. [RUN]
+[0m22:19:36.026878 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.unique_mart_ev_expansion_priority_state_code.61c9e3dc60, now test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb)
+[0m22:19:36.029388 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.int_hourly_mobility_weather, now test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c)
+[0m22:19:36.032538 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.ev_mobility_dbt.mart_mobility_demand_features, now test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d)
+[0m22:19:36.034803 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.ev_mobility_dbt.not_null_mart_ev_expansion_priority_expansion_priority_score.dc2b42c83a, now test.ev_mobility_dbt.assert_non_negative_demand)
+[0m22:19:36.036527 [debug] [Thread-1 (]: Began compiling node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb
+[0m22:19:36.038370 [debug] [Thread-2 (]: Began compiling node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c
+[0m22:19:36.039989 [debug] [Thread-3 (]: Began compiling node test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d
+[0m22:19:36.041485 [debug] [Thread-4 (]: Began compiling node test.ev_mobility_dbt.assert_non_negative_demand
+[0m22:19:36.074134 [debug] [Thread-1 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb"
+[0m22:19:36.137638 [debug] [Thread-2 (]: Writing injected SQL for node "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c"
+[0m22:19:36.155725 [debug] [Thread-4 (]: Writing injected SQL for node "test.ev_mobility_dbt.assert_non_negative_demand"
+[0m22:19:36.166592 [debug] [Thread-3 (]: Writing injected SQL for node "test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d"
+[0m22:19:36.171655 [debug] [Thread-1 (]: Began executing node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb
+[0m22:19:36.179414 [debug] [Thread-1 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb"
+[0m22:19:36.182565 [debug] [Thread-4 (]: Began executing node test.ev_mobility_dbt.assert_non_negative_demand
+[0m22:19:36.193558 [debug] [Thread-4 (]: Writing runtime sql for node "test.ev_mobility_dbt.assert_non_negative_demand"
+[0m22:19:36.195783 [debug] [Thread-3 (]: Began executing node test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d
+[0m22:19:36.185766 [debug] [Thread-2 (]: Began executing node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c
+[0m22:19:36.212504 [debug] [Thread-2 (]: Writing runtime sql for node "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c"
+[0m22:19:36.205882 [debug] [Thread-3 (]: Writing runtime sql for node "test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d"
+[0m22:19:36.216392 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb"
+[0m22:19:36.220704 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb: BEGIN
+[0m22:19:36.218415 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.assert_non_negative_demand"
+[0m22:19:36.222371 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m22:19:36.224181 [debug] [Thread-2 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c"
+[0m22:19:36.225823 [debug] [Thread-4 (]: On test.ev_mobility_dbt.assert_non_negative_demand: BEGIN
+[0m22:19:36.228914 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d"
+[0m22:19:36.230619 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c: BEGIN
+[0m22:19:36.232926 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m22:19:36.235464 [debug] [Thread-1 (]: SQL status: OK in 0.013 seconds
+[0m22:19:36.237268 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d: BEGIN
+[0m22:19:36.239376 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m22:19:36.241296 [debug] [Thread-1 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb"
+[0m22:19:36.243196 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m22:19:36.244568 [debug] [Thread-4 (]: SQL status: OK in 0.012 seconds
+[0m22:19:36.246991 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_hour
+from "ev_mobility"."main"."mart_mobility_demand_features"
+where trip_hour is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:36.249312 [debug] [Thread-2 (]: SQL status: OK in 0.010 seconds
+[0m22:19:36.253387 [debug] [Thread-2 (]: Using duckdb connection "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c"
+[0m22:19:36.255345 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_count
+from "ev_mobility"."main"."mart_mobility_demand_features"
+where trip_count is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:36.250935 [debug] [Thread-4 (]: Using duckdb connection "test.ev_mobility_dbt.assert_non_negative_demand"
+[0m22:19:36.258807 [debug] [Thread-4 (]: On test.ev_mobility_dbt.assert_non_negative_demand: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.assert_non_negative_demand"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT *
+FROM "ev_mobility"."main"."mart_mobility_demand_features"
+WHERE trip_count < 0 OR ev_kwh_demand < 0
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:36.260837 [debug] [Thread-1 (]: SQL status: OK in 0.008 seconds
+[0m22:19:36.257117 [debug] [Thread-3 (]: SQL status: OK in 0.014 seconds
+[0m22:19:36.262908 [debug] [Thread-3 (]: Using duckdb connection "test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d"
+[0m22:19:36.264634 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d: /* {"app": "dbt", "dbt_version": "1.12.8", "profile_name": "ev_mobility_dbt", "target_name": "dev", "node_id": "test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    trip_hour as unique_field,
+    count(*) as n_records
+
+from "ev_mobility"."main"."mart_mobility_demand_features"
+where trip_hour is not null
+group by trip_hour
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m22:19:36.266250 [debug] [Thread-2 (]: SQL status: OK in 0.010 seconds
+[0m22:19:36.276565 [debug] [Thread-4 (]: SQL status: OK in 0.016 seconds
+[0m22:19:36.274747 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb: ROLLBACK
+[0m22:19:36.285547 [debug] [Thread-3 (]: SQL status: OK in 0.018 seconds
+[0m22:19:36.290802 [debug] [Thread-4 (]: On test.ev_mobility_dbt.assert_non_negative_demand: ROLLBACK
+[0m22:19:36.283746 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c: ROLLBACK
+[0m22:19:36.297120 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d: ROLLBACK
+[0m22:19:36.298970 [debug] [Thread-4 (]: On test.ev_mobility_dbt.assert_non_negative_demand: Close
+[0m22:19:36.300410 [debug] [Thread-2 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c: Close
+[0m22:19:36.304302 [info ] [Thread-4 (]: 18 of 21 PASS assert_non_negative_demand ....................................... [[32mPASS[0m in 0.27s]
+[0m22:19:36.307864 [debug] [Thread-4 (]: Finished running node test.ev_mobility_dbt.assert_non_negative_demand
+[0m22:19:36.301819 [debug] [Thread-1 (]: On test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb: Close
+[0m22:19:36.309829 [debug] [Thread-3 (]: On test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d: Close
+[0m22:19:36.312542 [info ] [Thread-2 (]: 19 of 21 PASS not_null_mart_mobility_demand_features_trip_count ................ [[32mPASS[0m in 0.28s]
+[0m22:19:36.315670 [info ] [Thread-1 (]: 20 of 21 PASS not_null_mart_mobility_demand_features_trip_hour ................. [[32mPASS[0m in 0.29s]
+[0m22:19:36.325623 [debug] [Thread-1 (]: Finished running node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb
+[0m22:19:36.319166 [info ] [Thread-3 (]: 21 of 21 PASS unique_mart_mobility_demand_features_trip_hour ................... [[32mPASS[0m in 0.29s]
+[0m22:19:36.321956 [debug] [Thread-2 (]: Finished running node test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c
+[0m22:19:36.328463 [debug] [Thread-3 (]: Finished running node test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d
+[0m22:19:36.335134 [debug] [MainThread]: Using duckdb connection "master"
+[0m22:19:36.337119 [debug] [MainThread]: On master: BEGIN
+[0m22:19:36.338815 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m22:19:36.341933 [debug] [MainThread]: SQL status: OK in 0.003 seconds
+[0m22:19:36.343001 [debug] [MainThread]: On master: COMMIT
+[0m22:19:36.344676 [debug] [MainThread]: Using duckdb connection "master"
+[0m22:19:36.346402 [debug] [MainThread]: On master: COMMIT
+[0m22:19:36.348651 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m22:19:36.349953 [debug] [MainThread]: On master: Close
+[0m22:19:36.351597 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m22:19:36.352680 [debug] [MainThread]: Connection 'create_ev_mobility_main' was properly closed.
+[0m22:19:36.353769 [debug] [MainThread]: Connection 'list_ev_mobility_main' was properly closed.
+[0m22:19:36.354995 [debug] [MainThread]: Connection 'test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_hour.0ac78f3beb' was properly closed.
+[0m22:19:36.356453 [debug] [MainThread]: Connection 'test.ev_mobility_dbt.not_null_mart_mobility_demand_features_trip_count.bb36dd9b6c' was properly closed.
+[0m22:19:36.357871 [debug] [MainThread]: Connection 'test.ev_mobility_dbt.unique_mart_mobility_demand_features_trip_hour.fbcaf91e6d' was properly closed.
+[0m22:19:36.359368 [debug] [MainThread]: Connection 'test.ev_mobility_dbt.assert_non_negative_demand' was properly closed.
+[0m22:19:36.404417 [info ] [MainThread]: 
+[0m22:19:36.406202 [info ] [MainThread]: Finished running 2 table models, 14 data tests, 5 view models in 0 hours 0 minutes and 12.84 seconds (12.84s).
+[0m22:19:36.427144 [debug] [MainThread]: Command end result
+[0m22:19:36.650190 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\manifest.json
+[0m22:19:36.663248 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\semantic_manifest.json
+[0m22:19:36.673242 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\osi_document.json
+[0m22:19:36.717549 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Consultant\Desktop\All Documents\Antigravity-Projects\Mohit-Portfolio\projects\02-ev-mobility-dbt-forecasting\dbt_project\target\run_results.json
+[0m22:19:36.719511 [info ] [MainThread]: 
+[0m22:19:36.721266 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m22:19:36.723177 [info ] [MainThread]: 
+[0m22:19:36.724559 [info ] [MainThread]: Done. PASS=21 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=21
+[0m22:19:36.730857 [debug] [MainThread]: Command `dbt build` succeeded at 22:19:36.728579 after 31.30 seconds
+[0m22:19:36.739137 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000136275E85F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013626AF6FF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013628F33650>]}
+[0m22:19:36.740853 [debug] [MainThread]: Flushing usage events
+[0m22:19:37.168935 [debug] [MainThread]: An error was encountered while trying to flush usage events

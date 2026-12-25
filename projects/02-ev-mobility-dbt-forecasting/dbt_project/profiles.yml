@@ -1,0 +1,7 @@
+ev_mobility_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/ev_mobility.duckdb"
+      threads: 4

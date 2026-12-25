@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_ev_stations
+    description: "Cleaned US EV charging infrastructure registry by state"
+    columns:
+      - name: state_code
+        tests: [not_null, unique]
+      - name: dc_fast_ports
+        tests: [not_null]
+
+  - name: stg_mobility_trips
+    description: "Hourly mobility trip & kWh demand series"
+    columns:
+      - name: trip_hour
+        tests: [not_null, unique]
+      - name: trip_count
+        tests: [not_null]
+
+  - name: mart_mobility_demand_features
+    description: "ML-ready hourly demand feature table with zero-leakage lag features"
+    columns:
+      - name: trip_hour
+        tests: [not_null, unique]
+      - name: trip_count
+        tests: [not_null]
+
+  - name: mart_ev_expansion_priority
+    description: "Metro EV charging infrastructure expansion priority score"
+    columns:
+      - name: state_code
+        tests: [not_null, unique]
+      - name: expansion_priority_score
+        tests: [not_null]

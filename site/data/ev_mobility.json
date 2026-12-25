@@ -1,0 +1,1509 @@
+{
+  "project_id": "02-ev-mobility-dbt-forecasting",
+  "title": "EV Charging & Mobility Demand Forecasting (dbt + ML)",
+  "dbt_summary": {
+    "total_models": 7,
+    "layers": [
+      "staging (3 views)",
+      "intermediate (2 views)",
+      "marts (2 tables)"
+    ],
+    "lineage": {
+      "nodes": [
+        {
+          "id": "model.ev_mobility_dbt.int_ev_metro_density",
+          "name": "int_ev_metro_density",
+          "layer": "intermediate",
+          "materialized": "view"
+        },
+        {
+          "id": "model.ev_mobility_dbt.int_hourly_mobility_weather",
+          "name": "int_hourly_mobility_weather",
+          "layer": "intermediate",
+          "materialized": "view"
+        },
+        {
+          "id": "model.ev_mobility_dbt.mart_ev_expansion_priority",
+          "name": "mart_ev_expansion_priority",
+          "layer": "marts",
+          "materialized": "table"
+        },
+        {
+          "id": "model.ev_mobility_dbt.mart_mobility_demand_features",
+          "name": "mart_mobility_demand_features",
+          "layer": "marts",
+          "materialized": "table"
+        },
+        {
+          "id": "model.ev_mobility_dbt.stg_ev_stations",
+          "name": "stg_ev_stations",
+          "layer": "staging",
+          "materialized": "view"
+        },
+        {
+          "id": "model.ev_mobility_dbt.stg_mobility_trips",
+          "name": "stg_mobility_trips",
+          "layer": "staging",
+          "materialized": "view"
+        },
+        {
+          "id": "model.ev_mobility_dbt.stg_weather_daily",
+          "name": "stg_weather_daily",
+          "layer": "staging",
+          "materialized": "view"
+        }
+      ],
+      "edges": [
+        {
+          "source": "model.ev_mobility_dbt.stg_ev_stations",
+          "target": "model.ev_mobility_dbt.int_ev_metro_density"
+        },
+        {
+          "source": "model.ev_mobility_dbt.stg_mobility_trips",
+          "target": "model.ev_mobility_dbt.int_hourly_mobility_weather"
+        },
+        {
+          "source": "model.ev_mobility_dbt.stg_weather_daily",
+          "target": "model.ev_mobility_dbt.int_hourly_mobility_weather"
+        },
+        {
+          "source": "model.ev_mobility_dbt.int_ev_metro_density",
+          "target": "model.ev_mobility_dbt.mart_ev_expansion_priority"
+        },
+        {
+          "source": "model.ev_mobility_dbt.int_hourly_mobility_weather",
+          "target": "model.ev_mobility_dbt.mart_mobility_demand_features"
+        }
+      ]
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Seasonal Naive (t-24h)",
+      "mae": 228.16,
+      "rmse": 392.95,
+      "mape_pct": 21.35,
+      "r2": 0.4081
+    },
+    {
+      "model": "Ridge Regression",
+      "mae": 71.07,
+      "rmse": 96.78,
+      "mape_pct": 6.59,
+      "r2": 0.9636
+    },
+    {
+      "model": "HistGradientBoosting",
+      "mae": 60.38,
+      "rmse": 81.17,
+      "mape_pct": 5.44,
+      "r2": 0.9746
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "lag_168h_trips",
+      "importance": 1.5324
+    },
+    {
+      "feature": "lag_1h_trips",
+      "importance": 0.0179
+    },
+    {
+      "feature": "hour_of_day",
+      "importance": 0.0124
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0039
+    },
+    {
+      "feature": "lag_24h_trips",
+      "importance": 0.003
+    },
+    {
+      "feature": "precip_inches",
+      "importance": 0.0022
+    },
+    {
+      "feature": "is_extreme_weather",
+      "importance": 0.0022
+    },
+    {
+      "feature": "rolling_24h_avg_trips",
+      "importance": 0.0017
+    }
+  ],
+  "forecast_7d": [
+    {
+      "trip_hour": "2026-06-23 00:00:00",
+      "trip_count": 608,
+      "predicted_trips": 665.2,
+      "z_score": -0.72,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 01:00:00",
+      "trip_count": 665,
+      "predicted_trips": 647.0,
+      "z_score": 0.23,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 02:00:00",
+      "trip_count": 605,
+      "predicted_trips": 633.1,
+      "z_score": -0.35,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 03:00:00",
+      "trip_count": 607,
+      "predicted_trips": 643.4,
+      "z_score": -0.46,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 04:00:00",
+      "trip_count": 674,
+      "predicted_trips": 661.4,
+      "z_score": 0.16,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 05:00:00",
+      "trip_count": 868,
+      "predicted_trips": 907.4,
+      "z_score": -0.49,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 06:00:00",
+      "trip_count": 1217,
+      "predicted_trips": 1113.6,
+      "z_score": 1.29,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 07:00:00",
+      "trip_count": 1621,
+      "predicted_trips": 1607.8,
+      "z_score": 0.17,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 08:00:00",
+      "trip_count": 1988,
+      "predicted_trips": 1917.7,
+      "z_score": 0.88,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 09:00:00",
+      "trip_count": 1600,
+      "predicted_trips": 1677.9,
+      "z_score": -0.97,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 10:00:00",
+      "trip_count": 1178,
+      "predicted_trips": 1153.8,
+      "z_score": 0.3,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 11:00:00",
+      "trip_count": 765,
+      "predicted_trips": 806.6,
+      "z_score": -0.52,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 12:00:00",
+      "trip_count": 614,
+      "predicted_trips": 688.9,
+      "z_score": -0.94,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 13:00:00",
+      "trip_count": 690,
+      "predicted_trips": 684.9,
+      "z_score": 0.06,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 14:00:00",
+      "trip_count": 827,
+      "predicted_trips": 799.4,
+      "z_score": 0.35,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 15:00:00",
+      "trip_count": 1132,
+      "predicted_trips": 1188.6,
+      "z_score": -0.71,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 16:00:00",
+      "trip_count": 1778,
+      "predicted_trips": 1719.1,
+      "z_score": 0.74,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 17:00:00",
+      "trip_count": 2147,
+      "predicted_trips": 2109.8,
+      "z_score": 0.47,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 18:00:00",
+      "trip_count": 2117,
+      "predicted_trips": 2121.9,
+      "z_score": -0.06,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 19:00:00",
+      "trip_count": 1625,
+      "predicted_trips": 1713.9,
+      "z_score": -1.11,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 20:00:00",
+      "trip_count": 1062,
+      "predicted_trips": 1186.2,
+      "z_score": -1.55,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 21:00:00",
+      "trip_count": 855,
+      "predicted_trips": 794.1,
+      "z_score": 0.76,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 22:00:00",
+      "trip_count": 567,
+      "predicted_trips": 679.1,
+      "z_score": -1.4,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-23 23:00:00",
+      "trip_count": 644,
+      "predicted_trips": 708.1,
+      "z_score": -0.8,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 00:00:00",
+      "trip_count": 596,
+      "predicted_trips": 652.0,
+      "z_score": -0.7,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 01:00:00",
+      "trip_count": 608,
+      "predicted_trips": 650.2,
+      "z_score": -0.53,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 02:00:00",
+      "trip_count": 701,
+      "predicted_trips": 647.3,
+      "z_score": 0.67,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 03:00:00",
+      "trip_count": 601,
+      "predicted_trips": 643.0,
+      "z_score": -0.53,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 04:00:00",
+      "trip_count": 672,
+      "predicted_trips": 678.3,
+      "z_score": -0.08,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 05:00:00",
+      "trip_count": 763,
+      "predicted_trips": 798.3,
+      "z_score": -0.44,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 06:00:00",
+      "trip_count": 1155,
+      "predicted_trips": 1137.0,
+      "z_score": 0.23,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 07:00:00",
+      "trip_count": 1626,
+      "predicted_trips": 1598.0,
+      "z_score": 0.35,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 08:00:00",
+      "trip_count": 1863,
+      "predicted_trips": 1789.8,
+      "z_score": 0.92,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 09:00:00",
+      "trip_count": 1671,
+      "predicted_trips": 1564.9,
+      "z_score": 1.33,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 10:00:00",
+      "trip_count": 1058,
+      "predicted_trips": 1141.2,
+      "z_score": -1.04,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 11:00:00",
+      "trip_count": 707,
+      "predicted_trips": 809.2,
+      "z_score": -1.28,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 12:00:00",
+      "trip_count": 616,
+      "predicted_trips": 685.6,
+      "z_score": -0.87,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 13:00:00",
+      "trip_count": 700,
+      "predicted_trips": 669.8,
+      "z_score": 0.38,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 14:00:00",
+      "trip_count": 860,
+      "predicted_trips": 837.2,
+      "z_score": 0.29,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 15:00:00",
+      "trip_count": 1031,
+      "predicted_trips": 1196.3,
+      "z_score": -2.07,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 16:00:00",
+      "trip_count": 1721,
+      "predicted_trips": 1619.5,
+      "z_score": 1.27,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 17:00:00",
+      "trip_count": 2211,
+      "predicted_trips": 2078.0,
+      "z_score": 1.66,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 18:00:00",
+      "trip_count": 2099,
+      "predicted_trips": 2084.5,
+      "z_score": 0.18,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 19:00:00",
+      "trip_count": 1781,
+      "predicted_trips": 1662.4,
+      "z_score": 1.48,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 20:00:00",
+      "trip_count": 1200,
+      "predicted_trips": 1160.1,
+      "z_score": 0.5,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 21:00:00",
+      "trip_count": 911,
+      "predicted_trips": 843.3,
+      "z_score": 0.85,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 22:00:00",
+      "trip_count": 751,
+      "predicted_trips": 725.7,
+      "z_score": 0.32,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-24 23:00:00",
+      "trip_count": 625,
+      "predicted_trips": 676.5,
+      "z_score": -0.64,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 00:00:00",
+      "trip_count": 706,
+      "predicted_trips": 643.0,
+      "z_score": 0.79,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 01:00:00",
+      "trip_count": 642,
+      "predicted_trips": 674.1,
+      "z_score": -0.4,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 02:00:00",
+      "trip_count": 753,
+      "predicted_trips": 652.4,
+      "z_score": 1.26,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 03:00:00",
+      "trip_count": 652,
+      "predicted_trips": 642.3,
+      "z_score": 0.12,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 04:00:00",
+      "trip_count": 724,
+      "predicted_trips": 693.9,
+      "z_score": 0.38,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 05:00:00",
+      "trip_count": 938,
+      "predicted_trips": 759.1,
+      "z_score": 2.24,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 06:00:00",
+      "trip_count": 1217,
+      "predicted_trips": 1255.7,
+      "z_score": -0.48,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 07:00:00",
+      "trip_count": 1662,
+      "predicted_trips": 1695.3,
+      "z_score": -0.42,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 08:00:00",
+      "trip_count": 1873,
+      "predicted_trips": 1949.0,
+      "z_score": -0.95,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 09:00:00",
+      "trip_count": 1605,
+      "predicted_trips": 1738.4,
+      "z_score": -1.67,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 10:00:00",
+      "trip_count": 1211,
+      "predicted_trips": 1201.6,
+      "z_score": 0.12,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 11:00:00",
+      "trip_count": 831,
+      "predicted_trips": 812.3,
+      "z_score": 0.23,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 12:00:00",
+      "trip_count": 646,
+      "predicted_trips": 719.0,
+      "z_score": -0.91,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 13:00:00",
+      "trip_count": 760,
+      "predicted_trips": 775.2,
+      "z_score": -0.19,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 14:00:00",
+      "trip_count": 909,
+      "predicted_trips": 835.8,
+      "z_score": 0.92,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 15:00:00",
+      "trip_count": 1224,
+      "predicted_trips": 1196.7,
+      "z_score": 0.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 16:00:00",
+      "trip_count": 1848,
+      "predicted_trips": 1829.5,
+      "z_score": 0.23,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 17:00:00",
+      "trip_count": 2117,
+      "predicted_trips": 2129.3,
+      "z_score": -0.15,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 18:00:00",
+      "trip_count": 2185,
+      "predicted_trips": 2152.7,
+      "z_score": 0.4,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 19:00:00",
+      "trip_count": 1798,
+      "predicted_trips": 1727.7,
+      "z_score": 0.88,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 20:00:00",
+      "trip_count": 1173,
+      "predicted_trips": 1214.7,
+      "z_score": -0.52,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 21:00:00",
+      "trip_count": 915,
+      "predicted_trips": 826.6,
+      "z_score": 1.11,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 22:00:00",
+      "trip_count": 777,
+      "predicted_trips": 705.4,
+      "z_score": 0.9,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-25 23:00:00",
+      "trip_count": 538,
+      "predicted_trips": 664.8,
+      "z_score": -1.59,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 00:00:00",
+      "trip_count": 738,
+      "predicted_trips": 649.3,
+      "z_score": 1.11,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 01:00:00",
+      "trip_count": 683,
+      "predicted_trips": 639.3,
+      "z_score": 0.55,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 02:00:00",
+      "trip_count": 629,
+      "predicted_trips": 637.2,
+      "z_score": -0.1,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 03:00:00",
+      "trip_count": 584,
+      "predicted_trips": 655.2,
+      "z_score": -0.89,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 04:00:00",
+      "trip_count": 746,
+      "predicted_trips": 675.5,
+      "z_score": 0.88,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 05:00:00",
+      "trip_count": 765,
+      "predicted_trips": 834.4,
+      "z_score": -0.87,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 06:00:00",
+      "trip_count": 1206,
+      "predicted_trips": 1180.5,
+      "z_score": 0.32,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 07:00:00",
+      "trip_count": 1614,
+      "predicted_trips": 1744.4,
+      "z_score": -1.63,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 08:00:00",
+      "trip_count": 1930,
+      "predicted_trips": 1956.6,
+      "z_score": -0.33,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 09:00:00",
+      "trip_count": 1726,
+      "predicted_trips": 1753.0,
+      "z_score": -0.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 10:00:00",
+      "trip_count": 1153,
+      "predicted_trips": 1193.2,
+      "z_score": -0.5,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 11:00:00",
+      "trip_count": 912,
+      "predicted_trips": 822.0,
+      "z_score": 1.13,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 12:00:00",
+      "trip_count": 734,
+      "predicted_trips": 726.2,
+      "z_score": 0.1,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 13:00:00",
+      "trip_count": 660,
+      "predicted_trips": 705.1,
+      "z_score": -0.56,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 14:00:00",
+      "trip_count": 792,
+      "predicted_trips": 831.8,
+      "z_score": -0.5,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 15:00:00",
+      "trip_count": 1179,
+      "predicted_trips": 1250.0,
+      "z_score": -0.89,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 16:00:00",
+      "trip_count": 1755,
+      "predicted_trips": 1701.7,
+      "z_score": 0.67,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 17:00:00",
+      "trip_count": 2281,
+      "predicted_trips": 2111.0,
+      "z_score": 2.13,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 18:00:00",
+      "trip_count": 2294,
+      "predicted_trips": 2127.9,
+      "z_score": 2.08,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 19:00:00",
+      "trip_count": 1729,
+      "predicted_trips": 1734.6,
+      "z_score": -0.07,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 20:00:00",
+      "trip_count": 1191,
+      "predicted_trips": 1281.1,
+      "z_score": -1.13,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 21:00:00",
+      "trip_count": 905,
+      "predicted_trips": 837.5,
+      "z_score": 0.84,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 22:00:00",
+      "trip_count": 752,
+      "predicted_trips": 738.9,
+      "z_score": 0.16,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-26 23:00:00",
+      "trip_count": 738,
+      "predicted_trips": 666.2,
+      "z_score": 0.9,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 00:00:00",
+      "trip_count": 1381,
+      "predicted_trips": 1259.1,
+      "z_score": 1.52,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 01:00:00",
+      "trip_count": 1263,
+      "predicted_trips": 1281.3,
+      "z_score": -0.23,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 02:00:00",
+      "trip_count": 1226,
+      "predicted_trips": 1282.8,
+      "z_score": -0.71,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 03:00:00",
+      "trip_count": 1342,
+      "predicted_trips": 1233.0,
+      "z_score": 1.36,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 04:00:00",
+      "trip_count": 1324,
+      "predicted_trips": 1304.1,
+      "z_score": 0.25,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 05:00:00",
+      "trip_count": 1210,
+      "predicted_trips": 1293.9,
+      "z_score": -1.05,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 06:00:00",
+      "trip_count": 1233,
+      "predicted_trips": 1280.3,
+      "z_score": -0.59,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 07:00:00",
+      "trip_count": 1285,
+      "predicted_trips": 1360.7,
+      "z_score": -0.95,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 08:00:00",
+      "trip_count": 1461,
+      "predicted_trips": 1418.7,
+      "z_score": 0.53,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 09:00:00",
+      "trip_count": 1528,
+      "predicted_trips": 1611.1,
+      "z_score": -1.04,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 10:00:00",
+      "trip_count": 1713,
+      "predicted_trips": 1763.0,
+      "z_score": -0.63,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 11:00:00",
+      "trip_count": 1800,
+      "predicted_trips": 1829.7,
+      "z_score": -0.37,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 12:00:00",
+      "trip_count": 2071,
+      "predicted_trips": 2030.7,
+      "z_score": 0.5,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 13:00:00",
+      "trip_count": 2186,
+      "predicted_trips": 2120.4,
+      "z_score": 0.82,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 14:00:00",
+      "trip_count": 2256,
+      "predicted_trips": 2164.3,
+      "z_score": 1.15,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 15:00:00",
+      "trip_count": 2142,
+      "predicted_trips": 2114.7,
+      "z_score": 0.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 16:00:00",
+      "trip_count": 1999,
+      "predicted_trips": 2032.7,
+      "z_score": -0.42,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 17:00:00",
+      "trip_count": 1783,
+      "predicted_trips": 1852.1,
+      "z_score": -0.86,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 18:00:00",
+      "trip_count": 1665,
+      "predicted_trips": 1696.5,
+      "z_score": -0.39,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 19:00:00",
+      "trip_count": 1595,
+      "predicted_trips": 1538.2,
+      "z_score": 0.71,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 20:00:00",
+      "trip_count": 1508,
+      "predicted_trips": 1433.3,
+      "z_score": 0.93,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 21:00:00",
+      "trip_count": 1306,
+      "predicted_trips": 1344.4,
+      "z_score": -0.48,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 22:00:00",
+      "trip_count": 1333,
+      "predicted_trips": 1345.6,
+      "z_score": -0.16,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-27 23:00:00",
+      "trip_count": 1408,
+      "predicted_trips": 1361.4,
+      "z_score": 0.58,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 00:00:00",
+      "trip_count": 1442,
+      "predicted_trips": 1304.8,
+      "z_score": 1.72,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 01:00:00",
+      "trip_count": 1325,
+      "predicted_trips": 1327.7,
+      "z_score": -0.03,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 02:00:00",
+      "trip_count": 1409,
+      "predicted_trips": 1324.3,
+      "z_score": 1.06,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 03:00:00",
+      "trip_count": 1399,
+      "predicted_trips": 1323.7,
+      "z_score": 0.94,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 04:00:00",
+      "trip_count": 1396,
+      "predicted_trips": 1300.6,
+      "z_score": 1.19,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 05:00:00",
+      "trip_count": 1264,
+      "predicted_trips": 1345.9,
+      "z_score": -1.02,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 06:00:00",
+      "trip_count": 1429,
+      "predicted_trips": 1341.3,
+      "z_score": 1.1,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 07:00:00",
+      "trip_count": 1336,
+      "predicted_trips": 1352.0,
+      "z_score": -0.2,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 08:00:00",
+      "trip_count": 1492,
+      "predicted_trips": 1453.0,
+      "z_score": 0.49,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 09:00:00",
+      "trip_count": 1492,
+      "predicted_trips": 1478.7,
+      "z_score": 0.17,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 10:00:00",
+      "trip_count": 1784,
+      "predicted_trips": 1782.4,
+      "z_score": 0.02,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 11:00:00",
+      "trip_count": 1894,
+      "predicted_trips": 1878.4,
+      "z_score": 0.2,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 12:00:00",
+      "trip_count": 2029,
+      "predicted_trips": 2027.0,
+      "z_score": 0.03,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 13:00:00",
+      "trip_count": 2154,
+      "predicted_trips": 2148.1,
+      "z_score": 0.07,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 14:00:00",
+      "trip_count": 2213,
+      "predicted_trips": 2208.5,
+      "z_score": 0.06,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 15:00:00",
+      "trip_count": 2318,
+      "predicted_trips": 2128.3,
+      "z_score": 2.37,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 16:00:00",
+      "trip_count": 2103,
+      "predicted_trips": 2100.8,
+      "z_score": 0.03,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 17:00:00",
+      "trip_count": 1878,
+      "predicted_trips": 1823.2,
+      "z_score": 0.69,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 18:00:00",
+      "trip_count": 1740,
+      "predicted_trips": 1654.7,
+      "z_score": 1.07,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 19:00:00",
+      "trip_count": 1590,
+      "predicted_trips": 1503.6,
+      "z_score": 1.08,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 20:00:00",
+      "trip_count": 1543,
+      "predicted_trips": 1435.7,
+      "z_score": 1.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 21:00:00",
+      "trip_count": 1284,
+      "predicted_trips": 1340.2,
+      "z_score": -0.7,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 22:00:00",
+      "trip_count": 1312,
+      "predicted_trips": 1341.0,
+      "z_score": -0.36,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-28 23:00:00",
+      "trip_count": 1207,
+      "predicted_trips": 1356.1,
+      "z_score": -1.86,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 00:00:00",
+      "trip_count": 735,
+      "predicted_trips": 684.2,
+      "z_score": 0.64,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 01:00:00",
+      "trip_count": 706,
+      "predicted_trips": 646.3,
+      "z_score": 0.75,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 02:00:00",
+      "trip_count": 569,
+      "predicted_trips": 652.5,
+      "z_score": -1.04,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 03:00:00",
+      "trip_count": 667,
+      "predicted_trips": 644.9,
+      "z_score": 0.28,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 04:00:00",
+      "trip_count": 632,
+      "predicted_trips": 673.5,
+      "z_score": -0.52,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 05:00:00",
+      "trip_count": 766,
+      "predicted_trips": 826.4,
+      "z_score": -0.76,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 06:00:00",
+      "trip_count": 1330,
+      "predicted_trips": 1157.8,
+      "z_score": 2.15,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 07:00:00",
+      "trip_count": 1641,
+      "predicted_trips": 1610.3,
+      "z_score": 0.38,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 08:00:00",
+      "trip_count": 1837,
+      "predicted_trips": 1891.7,
+      "z_score": -0.68,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 09:00:00",
+      "trip_count": 1620,
+      "predicted_trips": 1607.4,
+      "z_score": 0.16,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 10:00:00",
+      "trip_count": 1216,
+      "predicted_trips": 1192.3,
+      "z_score": 0.3,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 11:00:00",
+      "trip_count": 820,
+      "predicted_trips": 825.1,
+      "z_score": -0.06,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 12:00:00",
+      "trip_count": 708,
+      "predicted_trips": 680.6,
+      "z_score": 0.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 13:00:00",
+      "trip_count": 685,
+      "predicted_trips": 701.0,
+      "z_score": -0.2,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 14:00:00",
+      "trip_count": 876,
+      "predicted_trips": 841.6,
+      "z_score": 0.43,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 15:00:00",
+      "trip_count": 1246,
+      "predicted_trips": 1170.1,
+      "z_score": 0.95,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 16:00:00",
+      "trip_count": 1699,
+      "predicted_trips": 1774.9,
+      "z_score": -0.95,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 17:00:00",
+      "trip_count": 2154,
+      "predicted_trips": 2106.4,
+      "z_score": 0.6,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 18:00:00",
+      "trip_count": 2231,
+      "predicted_trips": 2139.5,
+      "z_score": 1.14,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 19:00:00",
+      "trip_count": 1890,
+      "predicted_trips": 1702.8,
+      "z_score": 2.34,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 20:00:00",
+      "trip_count": 1287,
+      "predicted_trips": 1209.8,
+      "z_score": 0.97,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 21:00:00",
+      "trip_count": 962,
+      "predicted_trips": 841.6,
+      "z_score": 1.51,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 22:00:00",
+      "trip_count": 787,
+      "predicted_trips": 731.1,
+      "z_score": 0.7,
+      "is_anomaly": false
+    },
+    {
+      "trip_hour": "2026-06-29 23:00:00",
+      "trip_count": 637,
+      "predicted_trips": 654.5,
+      "z_score": -0.22,
+      "is_anomaly": false
+    }
+  ],
+  "detected_anomalies": [
+    {
+      "trip_hour": "2026-06-09 08:00:00",
+      "trip_count": 1902,
+      "predicted_trips": 1630.1,
+      "z_score": 3.4
+    },
+    {
+      "trip_hour": "2026-06-09 18:00:00",
+      "trip_count": 2175,
+      "predicted_trips": 1917.5,
+      "z_score": 3.22
+    },
+    {
+      "trip_hour": "2026-06-10 05:00:00",
+      "trip_count": 1015,
+      "predicted_trips": 711.0,
+      "z_score": 3.8
+    },
+    {
+      "trip_hour": "2026-06-17 05:00:00",
+      "trip_count": 804,
+      "predicted_trips": 1056.5,
+      "z_score": -3.16
+    },
+    {
+      "trip_hour": "2026-06-18 18:00:00",
+      "trip_count": 2990,
+      "predicted_trips": 2143.4,
+      "z_score": 10.58
+    },
+    {
+      "trip_hour": "2026-06-21 04:00:00",
+      "trip_count": 1073,
+      "predicted_trips": 1318.0,
+      "z_score": -3.06
+    }
+  ],
+  "ev_expansion_priority": [
+    {
+      "state_code": "IL",
+      "state_name": "Illinois",
+      "primary_metro": "Chicago Metro",
+      "level2_stations": 1460,
+      "dc_fast_ports": 980,
+      "total_charging_ports": 2440,
+      "registered_evs_k": 128.0,
+      "avg_daily_ev_trips": 15200,
+      "evs_per_dc_fast_port": 130.6,
+      "daily_trips_per_dc_fast_port": 15.51,
+      "expansion_priority_score": 88.9,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "NY",
+      "state_name": "New York",
+      "primary_metro": "New York Metro",
+      "level2_stations": 4120,
+      "dc_fast_ports": 1980,
+      "total_charging_ports": 6100,
+      "registered_evs_k": 235.0,
+      "avg_daily_ev_trips": 34500,
+      "evs_per_dc_fast_port": 118.7,
+      "daily_trips_per_dc_fast_port": 17.42,
+      "expansion_priority_score": 88.4,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "NJ",
+      "state_name": "New Jersey",
+      "primary_metro": "Newark / Jersey City",
+      "level2_stations": 1580,
+      "dc_fast_ports": 1190,
+      "total_charging_ports": 2770,
+      "registered_evs_k": 175.0,
+      "avg_daily_ev_trips": 13400,
+      "evs_per_dc_fast_port": 147.1,
+      "daily_trips_per_dc_fast_port": 11.26,
+      "expansion_priority_score": 85.9,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "WA",
+      "state_name": "Washington",
+      "primary_metro": "Seattle / Bellevue",
+      "level2_stations": 2310,
+      "dc_fast_ports": 1420,
+      "total_charging_ports": 3730,
+      "registered_evs_k": 195.0,
+      "avg_daily_ev_trips": 14200,
+      "evs_per_dc_fast_port": 137.3,
+      "daily_trips_per_dc_fast_port": 10.0,
+      "expansion_priority_score": 79.0,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "AZ",
+      "state_name": "Arizona",
+      "primary_metro": "Phoenix Metro",
+      "level2_stations": 1240,
+      "dc_fast_ports": 910,
+      "total_charging_ports": 2150,
+      "registered_evs_k": 112.0,
+      "avg_daily_ev_trips": 11400,
+      "evs_per_dc_fast_port": 123.1,
+      "daily_trips_per_dc_fast_port": 12.53,
+      "expansion_priority_score": 79.0,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "MA",
+      "state_name": "Massachusetts",
+      "primary_metro": "Boston Metro",
+      "level2_stations": 2940,
+      "dc_fast_ports": 1120,
+      "total_charging_ports": 4060,
+      "registered_evs_k": 140.0,
+      "avg_daily_ev_trips": 12100,
+      "evs_per_dc_fast_port": 125.0,
+      "daily_trips_per_dc_fast_port": 10.8,
+      "expansion_priority_score": 75.8,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "GA",
+      "state_name": "Georgia",
+      "primary_metro": "Atlanta Metro",
+      "level2_stations": 1890,
+      "dc_fast_ports": 1140,
+      "total_charging_ports": 3030,
+      "registered_evs_k": 118.0,
+      "avg_daily_ev_trips": 13900,
+      "evs_per_dc_fast_port": 103.5,
+      "daily_trips_per_dc_fast_port": 12.19,
+      "expansion_priority_score": 70.2,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "TX",
+      "state_name": "Texas",
+      "primary_metro": "Houston / Austin / Dallas",
+      "level2_stations": 3680,
+      "dc_fast_ports": 2410,
+      "total_charging_ports": 6090,
+      "registered_evs_k": 285.0,
+      "avg_daily_ev_trips": 22400,
+      "evs_per_dc_fast_port": 118.3,
+      "daily_trips_per_dc_fast_port": 9.29,
+      "expansion_priority_score": 69.6,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "CO",
+      "state_name": "Colorado",
+      "primary_metro": "Denver Metro",
+      "level2_stations": 2180,
+      "dc_fast_ports": 1190,
+      "total_charging_ports": 3370,
+      "registered_evs_k": 138.0,
+      "avg_daily_ev_trips": 10600,
+      "evs_per_dc_fast_port": 116.0,
+      "daily_trips_per_dc_fast_port": 8.91,
+      "expansion_priority_score": 67.8,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "FL",
+      "state_name": "Florida",
+      "primary_metro": "Miami / Orlando / Tampa",
+      "level2_stations": 3540,
+      "dc_fast_ports": 2290,
+      "total_charging_ports": 5830,
+      "registered_evs_k": 260.0,
+      "avg_daily_ev_trips": 18900,
+      "evs_per_dc_fast_port": 113.5,
+      "daily_trips_per_dc_fast_port": 8.25,
+      "expansion_priority_score": 65.2,
+      "data_source": "US DOE AFDC Baseline Registry"
+    },
+    {
+      "state_code": "CA",
+      "state_name": "California",
+      "primary_metro": "Los Angeles / Bay Area",
+      "level2_stations": 17240,
+      "dc_fast_ports": 12850,
+      "total_charging_ports": 30090,
+      "registered_evs_k": 1450.0,
+      "avg_daily_ev_trips": 29800,
+      "evs_per_dc_fast_port": 112.8,
+      "daily_trips_per_dc_fast_port": 2.32,
+      "expansion_priority_score": 51.3,
+      "data_source": "US DOE AFDC Baseline Registry"
+    }
+  ]
+}
