@@ -1,0 +1,35 @@
+{
+  "datasets": [
+    {
+      "name": "maang_latest",
+      "displayName": "MAANG Latest FY KPIs",
+      "query": "SELECT ticker, company_name, fiscal_year, revenue_busd, capex_busd, rnd_expense_busd, free_cash_flow_busd, operating_margin_pct, capex_to_revenue_pct FROM workspace.portfolio_sec_gold.fact_maang_financials WHERE fiscal_year = (SELECT MAX(fiscal_year) FROM workspace.portfolio_sec_gold.fact_maang_financials) ORDER BY revenue_busd DESC"
+    },
+    {
+      "name": "capex_trend",
+      "displayName": "AI Infrastructure CapEx Trend",
+      "query": "SELECT fiscal_year, ticker, capex_busd, capex_to_revenue_pct, revenue_busd FROM workspace.portfolio_sec_gold.fact_maang_financials ORDER BY fiscal_year, capex_busd DESC"
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "MAANG Financial & AI CapEx Tracker",
+      "layout": [
+        {
+          "widget": {
+            "name": "banner_sec",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# MAANG SEC EDGAR Financial Lakehouse & AI CapEx Tracker",
+                "",
+                "Official 10-K XBRL financials across **AAPL, MSFT, GOOGL, AMZN, META, NVDA, NFLX, TSLA** powering a governed Unity Catalog Metric View and AST-guardrailed NL2SQL copilot."
+              ]
+            }
+          },
+          "position": { "x": 0, "y": 0, "width": 6, "height": 2 }
+        }
+      ]
+    }
+  ]
+}

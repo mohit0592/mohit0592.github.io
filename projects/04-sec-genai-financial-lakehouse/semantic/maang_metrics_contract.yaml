@@ -1,0 +1,33 @@
+version: "1.1"
+table: "fact_maang_financials"
+description: "Governed semantic contract for MAANG SEC EDGAR 10-K financial metrics (FY2019-FY2025)"
+dimensions:
+  - ticker
+  - company_name
+  - sector
+  - fiscal_year
+measures:
+  total_revenue_busd:
+    expr: "ROUND(SUM(revenue_busd), 2)"
+    unit: "USD Billions"
+  total_capex_busd:
+    expr: "ROUND(SUM(capex_busd), 2)"
+    unit: "USD Billions"
+  total_rnd_busd:
+    expr: "ROUND(SUM(rnd_expense_busd), 2)"
+    unit: "USD Billions"
+  total_net_income_busd:
+    expr: "ROUND(SUM(net_income_busd), 2)"
+    unit: "USD Billions"
+  total_fcf_busd:
+    expr: "ROUND(SUM(free_cash_flow_busd), 2)"
+    unit: "USD Billions"
+  avg_operating_margin_pct:
+    expr: "ROUND(AVG(operating_margin_pct), 2)"
+    unit: "%"
+  avg_capex_intensity_pct:
+    expr: "ROUND(AVG(capex_to_revenue_pct), 2)"
+    unit: "%"
+  avg_rnd_intensity_pct:
+    expr: "ROUND(AVG(rnd_intensity_pct), 2)"
+    unit: "%"

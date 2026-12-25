@@ -1,0 +1,57 @@
+ticker,company_name,sector,fiscal_year,revenue_busd,operating_income_busd,net_income_busd,rnd_expense_busd,capex_busd,operating_cash_flow_busd,free_cash_flow_busd,operating_margin_pct,net_margin_pct,rnd_intensity_pct,capex_to_revenue_pct,yoy_revenue_growth_pct
+AAPL,Apple Inc.,Consumer Hardware & Services,2019,260.17,63.93,55.26,16.22,10.49,69.39,58.9,24.57,21.24,6.23,4.03,0.0
+AAPL,Apple Inc.,Consumer Hardware & Services,2020,274.51,66.29,57.41,18.75,7.31,80.67,73.36,24.15,20.91,6.83,2.66,5.51
+AAPL,Apple Inc.,Consumer Hardware & Services,2021,365.82,108.95,94.68,21.91,11.09,104.04,92.95,29.78,25.88,5.99,3.03,33.26
+AAPL,Apple Inc.,Consumer Hardware & Services,2022,394.33,119.44,99.8,26.25,10.71,122.15,111.44,30.29,25.31,6.66,2.72,7.79
+AAPL,Apple Inc.,Consumer Hardware & Services,2023,383.29,114.3,97.0,29.91,10.96,110.54,99.58,29.82,25.31,7.8,2.86,-2.8
+AAPL,Apple Inc.,Consumer Hardware & Services,2024,391.04,123.22,93.74,31.37,9.45,118.25,108.81,31.51,23.97,8.02,2.42,2.02
+AAPL,Apple Inc.,Consumer Hardware & Services,2025,416.16,133.05,112.01,34.55,12.71,111.48,98.77,31.97,26.92,8.3,3.06,6.42
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2019,280.52,14.54,11.59,0.0,16.86,38.51,21.65,5.18,4.13,0.0,6.01,0.0
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2020,386.06,22.9,21.33,0.0,40.14,66.06,25.92,5.93,5.53,0.0,10.4,37.62
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2021,469.82,24.88,33.36,0.0,61.05,46.33,-14.73,5.3,7.1,0.0,12.99,21.7
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2022,513.98,12.25,-2.72,0.0,63.65,46.75,-16.89,2.38,-0.53,0.0,12.38,9.4
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2023,574.78,36.85,30.43,0.0,52.73,84.95,32.22,6.41,5.29,0.0,9.17,11.83
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2024,637.96,68.59,59.25,0.0,83.0,115.88,32.88,10.75,9.29,0.0,13.01,10.99
+AMZN,"Amazon.com, Inc.",E-Commerce & AWS,2025,716.92,79.97,77.67,0.0,131.82,139.51,7.7,11.16,10.83,0.0,18.39,12.38
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2019,161.86,34.23,34.34,26.02,23.55,54.52,30.97,21.15,21.22,16.07,14.55,0.0
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2020,182.53,41.22,40.27,27.57,22.28,65.12,42.84,22.59,22.06,15.11,12.21,12.77
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2021,257.64,78.71,76.03,31.56,24.64,91.65,67.01,30.55,29.51,12.25,9.56,41.15
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2022,282.84,74.84,59.97,39.5,31.48,91.5,60.01,26.46,21.2,13.97,11.13,9.78
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2023,307.39,84.29,73.8,45.43,32.25,101.75,69.5,27.42,24.01,14.78,10.49,8.68
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2024,350.02,112.39,100.12,49.33,52.53,125.3,72.76,32.11,28.6,14.09,15.01,13.87
+GOOGL,Alphabet Inc.,"Search, Cloud & AI",2025,402.84,129.04,132.17,61.09,91.45,164.71,73.27,32.03,32.81,15.16,22.7,15.09
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2019,70.7,23.99,18.48,13.6,15.1,36.31,21.21,33.93,26.15,19.24,21.36,0.0
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2020,85.97,32.67,29.15,18.45,15.16,38.75,23.58,38.01,33.9,21.46,17.64,21.6
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2021,117.93,46.75,39.37,24.66,18.69,57.68,38.99,39.65,33.38,20.91,15.85,37.18
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2022,116.61,28.94,23.2,35.34,31.19,50.48,19.29,24.82,19.9,30.3,26.74,-1.12
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2023,134.9,46.75,39.1,38.48,27.05,71.11,44.07,34.66,28.98,28.53,20.05,15.68
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2024,164.5,69.38,62.36,43.87,37.26,91.33,54.07,42.18,37.91,26.67,22.65,21.94
+META,"Meta Platforms, Inc.",Social & Open-Weights AI,2025,200.97,83.28,60.46,57.37,69.69,115.8,46.11,41.44,30.08,28.55,34.68,22.17
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2019,125.84,42.96,39.24,16.88,13.93,52.19,38.26,34.14,31.18,13.41,11.07,0.0
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2020,143.01,52.96,44.28,19.27,15.44,60.67,45.23,37.03,30.96,13.47,10.8,13.64
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2021,168.09,69.92,61.27,20.72,20.62,76.74,56.12,41.59,36.45,12.32,12.27,17.54
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2022,198.27,83.38,72.74,24.51,23.89,89.03,65.15,42.06,36.69,12.36,12.05,17.95
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2023,211.91,88.52,72.36,27.2,28.11,87.58,59.48,41.77,34.15,12.83,13.26,6.88
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2024,245.12,109.43,88.14,29.51,44.48,118.55,74.07,44.64,35.96,12.04,18.14,15.67
+MSFT,Microsoft Corp.,Cloud & Enterprise AI,2025,281.72,128.53,101.83,32.49,64.55,136.16,71.61,45.62,36.15,11.53,22.91,14.93
+NFLX,"Netflix, Inc.",Streaming Entertainment,2019,20.16,2.6,1.87,1.67,0.25,-2.89,-3.14,12.92,9.26,8.3,1.26,0.0
+NFLX,"Netflix, Inc.",Streaming Entertainment,2020,25.0,4.59,2.76,1.83,0.5,2.43,1.93,18.34,11.05,7.32,1.99,24.01
+NFLX,"Netflix, Inc.",Streaming Entertainment,2021,29.7,6.19,5.12,2.27,0.52,0.39,-0.13,20.86,17.23,7.66,1.77,18.8
+NFLX,"Netflix, Inc.",Streaming Entertainment,2022,31.62,5.63,4.49,2.71,0.41,2.03,1.62,17.82,14.21,8.58,1.29,6.46
+NFLX,"Netflix, Inc.",Streaming Entertainment,2023,33.72,6.95,5.41,2.68,0.35,7.27,6.93,20.62,16.04,7.93,1.03,6.64
+NFLX,"Netflix, Inc.",Streaming Entertainment,2024,39.0,10.42,8.71,2.93,0.44,7.36,6.92,26.71,22.34,7.5,1.13,15.66
+NFLX,"Netflix, Inc.",Streaming Entertainment,2025,45.18,13.33,10.98,3.39,0.69,10.15,9.46,29.49,24.3,7.51,1.52,15.85
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2019,10.92,2.85,2.8,2.83,0.0,4.76,4.76,26.07,25.61,25.91,0.0,0.0
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2020,16.68,4.53,4.33,3.92,0.0,5.82,5.82,27.18,25.98,23.53,0.0,52.75
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2021,26.91,10.04,9.75,5.27,0.98,9.11,8.13,37.31,36.23,19.57,3.63,61.33
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2022,26.97,4.22,4.37,7.34,1.83,5.64,3.81,15.66,16.19,27.21,6.8,0.22
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2023,60.92,32.97,29.76,8.68,1.07,28.09,27.02,54.12,48.85,14.24,1.75,125.88
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2024,130.5,81.45,72.88,12.91,3.24,64.09,60.85,62.42,55.85,9.9,2.48,114.22
+NVDA,NVIDIA Corp.,AI Compute & Semiconductors,2025,215.94,130.39,120.07,18.5,6.04,102.72,96.68,60.38,55.6,8.57,2.8,65.47
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2019,24.58,-0.07,-0.86,1.34,1.33,2.4,1.08,-0.28,-3.51,5.46,5.4,0.0
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2020,31.54,1.99,0.72,1.49,3.16,5.94,2.79,6.32,2.29,4.73,10.01,28.32
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2021,53.82,6.52,5.52,2.59,6.48,11.5,5.01,12.12,10.25,4.82,12.04,70.64
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2022,81.46,13.66,12.56,3.08,7.16,14.72,7.57,16.76,15.41,3.77,8.79,51.36
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2023,96.77,8.89,15.0,3.97,8.9,13.26,4.36,9.19,15.5,4.1,9.2,18.79
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2024,97.69,7.08,7.09,4.54,11.34,14.92,3.58,7.24,7.26,4.65,11.61,0.95
+TSLA,"Tesla, Inc.","EV, Energy & Autonomy",2025,94.83,4.36,3.79,6.41,8.53,14.75,6.22,4.59,4.0,6.76,8.99,-2.93
