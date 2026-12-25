@@ -19,7 +19,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Run pytest (privacy guard, math/ML, NL2SQL, site integrity)
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
 
   dbt-analytics-validation:
     runs-on: ubuntu-latest
@@ -36,4 +36,4 @@ jobs:
         run: |
           python projects/02-ev-mobility-dbt-forecasting/etl/prepare_data.py
           cd projects/02-ev-mobility-dbt-forecasting/dbt_project
-          dbt build --profiles-dir .
+          dbt build --no-partial-parse --profiles-dir .
