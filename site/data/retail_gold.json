@@ -1,0 +1,1303 @@
+{
+  "project_id": "01-databricks-retail-lakehouse",
+  "title": "Enterprise Retail & Supply Chain Lakehouse",
+  "databricks_catalog": "workspace",
+  "lakeview_dashboard_id": "01f1ff786dd81950b4af38dc67e36e47",
+  "lakeview_dashboard_url": "https://dbc-2cc8bf86-4a17.cloud.databricks.com/dashboardsv3/01f1ff786dd81950b4af38dc67e36e47/published",
+  "execution_mode": "duckdb_tpch_mirror (databricks_serverless_transient_capacity)",
+  "metric_view_status": "YAML_SPEC_VALIDATED_AND_SQL_INCLUDED",
+  "pipeline_counts": {
+    "bronze_orders": 104828,
+    "bronze_lineitems": 419769,
+    "silver_lines": 381639,
+    "dq_quarantined": 38130,
+    "scd2_total_rows": 15750,
+    "scd2_closed_versions": 750,
+    "gold_fact_rows": 381639
+  },
+  "metric_view_by_region": [
+    {
+      "region_name": "MIDDLE EAST",
+      "total_orders": 20821,
+      "net_revenue_musd": 2649.52,
+      "on_time_sla_pct": 36.64,
+      "return_rate_pct": 13.97
+    },
+    {
+      "region_name": "ASIA",
+      "total_orders": 20827,
+      "net_revenue_musd": 2644.29,
+      "on_time_sla_pct": 36.82,
+      "return_rate_pct": 13.71
+    },
+    {
+      "region_name": "AFRICA",
+      "total_orders": 20680,
+      "net_revenue_musd": 2621.75,
+      "on_time_sla_pct": 36.57,
+      "return_rate_pct": 13.53
+    },
+    {
+      "region_name": "EUROPE",
+      "total_orders": 20642,
+      "net_revenue_musd": 2610.02,
+      "on_time_sla_pct": 36.92,
+      "return_rate_pct": 13.76
+    },
+    {
+      "region_name": "AMERICA",
+      "total_orders": 20392,
+      "net_revenue_musd": 2591.89,
+      "on_time_sla_pct": 36.67,
+      "return_rate_pct": 13.66
+    }
+  ],
+  "monthly_kpis": [
+    {
+      "order_month": "1994-01-01",
+      "net_revenue_musd": 247.21,
+      "total_orders": 1916,
+      "on_time_sla_pct": 36.93,
+      "return_rate_pct": 50.96
+    },
+    {
+      "order_month": "1994-02-01",
+      "net_revenue_musd": 224.81,
+      "total_orders": 1738,
+      "on_time_sla_pct": 37.13,
+      "return_rate_pct": 49.84
+    },
+    {
+      "order_month": "1994-03-01",
+      "net_revenue_musd": 244.49,
+      "total_orders": 1949,
+      "on_time_sla_pct": 36.92,
+      "return_rate_pct": 50.29
+    },
+    {
+      "order_month": "1994-04-01",
+      "net_revenue_musd": 229.76,
+      "total_orders": 1810,
+      "on_time_sla_pct": 37.86,
+      "return_rate_pct": 49.32
+    },
+    {
+      "order_month": "1994-05-01",
+      "net_revenue_musd": 238.94,
+      "total_orders": 1923,
+      "on_time_sla_pct": 36.81,
+      "return_rate_pct": 50.23
+    },
+    {
+      "order_month": "1994-06-01",
+      "net_revenue_musd": 248.42,
+      "total_orders": 1960,
+      "on_time_sla_pct": 36.48,
+      "return_rate_pct": 50.3
+    },
+    {
+      "order_month": "1994-07-01",
+      "net_revenue_musd": 246.1,
+      "total_orders": 1920,
+      "on_time_sla_pct": 36.65,
+      "return_rate_pct": 48.81
+    },
+    {
+      "order_month": "1994-08-01",
+      "net_revenue_musd": 244.91,
+      "total_orders": 1909,
+      "on_time_sla_pct": 37.86,
+      "return_rate_pct": 50.3
+    },
+    {
+      "order_month": "1994-09-01",
+      "net_revenue_musd": 238.78,
+      "total_orders": 1877,
+      "on_time_sla_pct": 37.41,
+      "return_rate_pct": 50.47
+    },
+    {
+      "order_month": "1994-10-01",
+      "net_revenue_musd": 237.2,
+      "total_orders": 1863,
+      "on_time_sla_pct": 37.12,
+      "return_rate_pct": 50.26
+    },
+    {
+      "order_month": "1994-11-01",
+      "net_revenue_musd": 229.59,
+      "total_orders": 1839,
+      "on_time_sla_pct": 37.58,
+      "return_rate_pct": 50.44
+    },
+    {
+      "order_month": "1994-12-01",
+      "net_revenue_musd": 250.7,
+      "total_orders": 1951,
+      "on_time_sla_pct": 36.3,
+      "return_rate_pct": 48.99
+    },
+    {
+      "order_month": "1995-01-01",
+      "net_revenue_musd": 239.06,
+      "total_orders": 1889,
+      "on_time_sla_pct": 37.07,
+      "return_rate_pct": 49.18
+    },
+    {
+      "order_month": "1995-02-01",
+      "net_revenue_musd": 223.66,
+      "total_orders": 1742,
+      "on_time_sla_pct": 36.13,
+      "return_rate_pct": 43.61
+    },
+    {
+      "order_month": "1995-03-01",
+      "net_revenue_musd": 239.69,
+      "total_orders": 1890,
+      "on_time_sla_pct": 38.08,
+      "return_rate_pct": 32.79
+    },
+    {
+      "order_month": "1995-04-01",
+      "net_revenue_musd": 232.7,
+      "total_orders": 1856,
+      "on_time_sla_pct": 37.06,
+      "return_rate_pct": 19.35
+    },
+    {
+      "order_month": "1995-05-01",
+      "net_revenue_musd": 245.84,
+      "total_orders": 1918,
+      "on_time_sla_pct": 36.65,
+      "return_rate_pct": 7.33
+    },
+    {
+      "order_month": "1995-06-01",
+      "net_revenue_musd": 246.36,
+      "total_orders": 1934,
+      "on_time_sla_pct": 37.55,
+      "return_rate_pct": 0.38
+    },
+    {
+      "order_month": "1995-07-01",
+      "net_revenue_musd": 243.63,
+      "total_orders": 1913,
+      "on_time_sla_pct": 37.23,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1995-08-01",
+      "net_revenue_musd": 234.81,
+      "total_orders": 1837,
+      "on_time_sla_pct": 36.33,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1995-09-01",
+      "net_revenue_musd": 230.75,
+      "total_orders": 1814,
+      "on_time_sla_pct": 37.24,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1995-10-01",
+      "net_revenue_musd": 241.87,
+      "total_orders": 1920,
+      "on_time_sla_pct": 37.16,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1995-11-01",
+      "net_revenue_musd": 247.63,
+      "total_orders": 1936,
+      "on_time_sla_pct": 36.18,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1995-12-01",
+      "net_revenue_musd": 246.78,
+      "total_orders": 1928,
+      "on_time_sla_pct": 36.31,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-01-01",
+      "net_revenue_musd": 236.28,
+      "total_orders": 1880,
+      "on_time_sla_pct": 36.78,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-02-01",
+      "net_revenue_musd": 218.72,
+      "total_orders": 1728,
+      "on_time_sla_pct": 36.58,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-03-01",
+      "net_revenue_musd": 248.11,
+      "total_orders": 1937,
+      "on_time_sla_pct": 37.44,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-04-01",
+      "net_revenue_musd": 222.93,
+      "total_orders": 1821,
+      "on_time_sla_pct": 36.87,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-05-01",
+      "net_revenue_musd": 240.75,
+      "total_orders": 1877,
+      "on_time_sla_pct": 36.64,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-06-01",
+      "net_revenue_musd": 235.86,
+      "total_orders": 1822,
+      "on_time_sla_pct": 36.13,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-07-01",
+      "net_revenue_musd": 242.43,
+      "total_orders": 1867,
+      "on_time_sla_pct": 37.63,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-08-01",
+      "net_revenue_musd": 244.2,
+      "total_orders": 1936,
+      "on_time_sla_pct": 36.96,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-09-01",
+      "net_revenue_musd": 239.48,
+      "total_orders": 1876,
+      "on_time_sla_pct": 35.47,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-10-01",
+      "net_revenue_musd": 234.86,
+      "total_orders": 1853,
+      "on_time_sla_pct": 35.77,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-11-01",
+      "net_revenue_musd": 239.3,
+      "total_orders": 1899,
+      "on_time_sla_pct": 37.01,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1996-12-01",
+      "net_revenue_musd": 237.41,
+      "total_orders": 1888,
+      "on_time_sla_pct": 37.32,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-01-01",
+      "net_revenue_musd": 235.03,
+      "total_orders": 1873,
+      "on_time_sla_pct": 36.66,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-02-01",
+      "net_revenue_musd": 223.81,
+      "total_orders": 1749,
+      "on_time_sla_pct": 35.91,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-03-01",
+      "net_revenue_musd": 234.34,
+      "total_orders": 1857,
+      "on_time_sla_pct": 37.56,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-04-01",
+      "net_revenue_musd": 232.49,
+      "total_orders": 1863,
+      "on_time_sla_pct": 35.82,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-05-01",
+      "net_revenue_musd": 241.63,
+      "total_orders": 1894,
+      "on_time_sla_pct": 36.24,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-06-01",
+      "net_revenue_musd": 244.06,
+      "total_orders": 1919,
+      "on_time_sla_pct": 37.56,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-07-01",
+      "net_revenue_musd": 246.58,
+      "total_orders": 1948,
+      "on_time_sla_pct": 36.61,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-08-01",
+      "net_revenue_musd": 244.45,
+      "total_orders": 1932,
+      "on_time_sla_pct": 36.7,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-09-01",
+      "net_revenue_musd": 225.77,
+      "total_orders": 1801,
+      "on_time_sla_pct": 35.81,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-10-01",
+      "net_revenue_musd": 229.58,
+      "total_orders": 1818,
+      "on_time_sla_pct": 34.98,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-11-01",
+      "net_revenue_musd": 225.05,
+      "total_orders": 1806,
+      "on_time_sla_pct": 36.48,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1997-12-01",
+      "net_revenue_musd": 239.07,
+      "total_orders": 1895,
+      "on_time_sla_pct": 36.27,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-01-01",
+      "net_revenue_musd": 245.56,
+      "total_orders": 1948,
+      "on_time_sla_pct": 36.41,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-02-01",
+      "net_revenue_musd": 219.32,
+      "total_orders": 1719,
+      "on_time_sla_pct": 35.57,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-03-01",
+      "net_revenue_musd": 244.53,
+      "total_orders": 1922,
+      "on_time_sla_pct": 36.46,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-04-01",
+      "net_revenue_musd": 248.37,
+      "total_orders": 1927,
+      "on_time_sla_pct": 36.79,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-05-01",
+      "net_revenue_musd": 248.19,
+      "total_orders": 1920,
+      "on_time_sla_pct": 36.59,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-06-01",
+      "net_revenue_musd": 229.24,
+      "total_orders": 1833,
+      "on_time_sla_pct": 36.42,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-07-01",
+      "net_revenue_musd": 250.28,
+      "total_orders": 1999,
+      "on_time_sla_pct": 35.9,
+      "return_rate_pct": 0.0
+    },
+    {
+      "order_month": "1998-08-01",
+      "net_revenue_musd": 16.13,
+      "total_orders": 123,
+      "on_time_sla_pct": 38.54,
+      "return_rate_pct": 0.0
+    }
+  ],
+  "segment_kpis": [
+    {
+      "market_segment": "BUILDING",
+      "total_orders": 20216,
+      "net_revenue_musd": 2566.6,
+      "on_time_sla_pct": 36.72
+    },
+    {
+      "market_segment": "MACHINERY",
+      "total_orders": 20013,
+      "net_revenue_musd": 2544.16,
+      "on_time_sla_pct": 36.69
+    },
+    {
+      "market_segment": "AUTOMOBILE",
+      "total_orders": 19582,
+      "net_revenue_musd": 2480.51,
+      "on_time_sla_pct": 36.53
+    },
+    {
+      "market_segment": "HOUSEHOLD",
+      "total_orders": 19312,
+      "net_revenue_musd": 2437.45,
+      "on_time_sla_pct": 36.75
+    },
+    {
+      "market_segment": "FURNITURE",
+      "total_orders": 19022,
+      "net_revenue_musd": 2423.35,
+      "on_time_sla_pct": 36.83
+    },
+    {
+      "market_segment": "ENTERPRISE_VIP",
+      "total_orders": 5217,
+      "net_revenue_musd": 665.4,
+      "on_time_sla_pct": 37.11
+    }
+  ],
+  "sla_by_mode": [
+    {
+      "ship_mode": "SHIP",
+      "shipments": 54723,
+      "on_time_pct": 37.02,
+      "avg_sla_variance_days": 16.38,
+      "net_revenue_musd": 1884.59
+    },
+    {
+      "ship_mode": "TRUCK",
+      "shipments": 54552,
+      "on_time_pct": 36.9,
+      "avg_sla_variance_days": 16.5,
+      "net_revenue_musd": 1881.83
+    },
+    {
+      "ship_mode": "AIR",
+      "shipments": 54436,
+      "on_time_pct": 36.97,
+      "avg_sla_variance_days": 16.5,
+      "net_revenue_musd": 1873.34
+    },
+    {
+      "ship_mode": "REG AIR",
+      "shipments": 54274,
+      "on_time_pct": 36.77,
+      "avg_sla_variance_days": 16.42,
+      "net_revenue_musd": 1872.04
+    },
+    {
+      "ship_mode": "MAIL",
+      "shipments": 54627,
+      "on_time_pct": 36.63,
+      "avg_sla_variance_days": 16.54,
+      "net_revenue_musd": 1869.99
+    },
+    {
+      "ship_mode": "FOB",
+      "shipments": 54622,
+      "on_time_pct": 36.42,
+      "avg_sla_variance_days": 16.92,
+      "net_revenue_musd": 1868.55
+    },
+    {
+      "ship_mode": "RAIL",
+      "shipments": 54405,
+      "on_time_pct": 36.35,
+      "avg_sla_variance_days": 16.79,
+      "net_revenue_musd": 1867.13
+    }
+  ],
+  "cohort_retention": [
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 0,
+      "cohort_customers": 4151,
+      "active_customers": 4151,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 1,
+      "cohort_customers": 4151,
+      "active_customers": 1892,
+      "retention_pct": 45.58
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 2,
+      "cohort_customers": 4151,
+      "active_customers": 1868,
+      "retention_pct": 45.0
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 3,
+      "cohort_customers": 4151,
+      "active_customers": 1881,
+      "retention_pct": 45.31
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 4,
+      "cohort_customers": 4151,
+      "active_customers": 1869,
+      "retention_pct": 45.03
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 5,
+      "cohort_customers": 4151,
+      "active_customers": 1894,
+      "retention_pct": 45.63
+    },
+    {
+      "cohort_quarter": "1994-01-01",
+      "quarter_offset": 6,
+      "cohort_customers": 4151,
+      "active_customers": 1842,
+      "retention_pct": 44.37
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 0,
+      "cohort_customers": 2360,
+      "active_customers": 2360,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 1,
+      "cohort_customers": 2360,
+      "active_customers": 1002,
+      "retention_pct": 42.46
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 2,
+      "cohort_customers": 2360,
+      "active_customers": 1003,
+      "retention_pct": 42.5
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 3,
+      "cohort_customers": 2360,
+      "active_customers": 982,
+      "retention_pct": 41.61
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 4,
+      "cohort_customers": 2360,
+      "active_customers": 1050,
+      "retention_pct": 44.49
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 5,
+      "cohort_customers": 2360,
+      "active_customers": 985,
+      "retention_pct": 41.74
+    },
+    {
+      "cohort_quarter": "1994-04-01",
+      "quarter_offset": 6,
+      "cohort_customers": 2360,
+      "active_customers": 1050,
+      "retention_pct": 44.49
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 0,
+      "cohort_customers": 1396,
+      "active_customers": 1396,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 1,
+      "cohort_customers": 1396,
+      "active_customers": 552,
+      "retention_pct": 39.54
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 2,
+      "cohort_customers": 1396,
+      "active_customers": 581,
+      "retention_pct": 41.62
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 3,
+      "cohort_customers": 1396,
+      "active_customers": 552,
+      "retention_pct": 39.54
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 4,
+      "cohort_customers": 1396,
+      "active_customers": 573,
+      "retention_pct": 41.05
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 5,
+      "cohort_customers": 1396,
+      "active_customers": 582,
+      "retention_pct": 41.69
+    },
+    {
+      "cohort_quarter": "1994-07-01",
+      "quarter_offset": 6,
+      "cohort_customers": 1396,
+      "active_customers": 573,
+      "retention_pct": 41.05
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 0,
+      "cohort_customers": 766,
+      "active_customers": 766,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 1,
+      "cohort_customers": 766,
+      "active_customers": 263,
+      "retention_pct": 34.33
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 2,
+      "cohort_customers": 766,
+      "active_customers": 302,
+      "retention_pct": 39.43
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 3,
+      "cohort_customers": 766,
+      "active_customers": 282,
+      "retention_pct": 36.81
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 4,
+      "cohort_customers": 766,
+      "active_customers": 313,
+      "retention_pct": 40.86
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 5,
+      "cohort_customers": 766,
+      "active_customers": 288,
+      "retention_pct": 37.6
+    },
+    {
+      "cohort_quarter": "1994-10-01",
+      "quarter_offset": 6,
+      "cohort_customers": 766,
+      "active_customers": 276,
+      "retention_pct": 36.03
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 0,
+      "cohort_customers": 442,
+      "active_customers": 442,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 1,
+      "cohort_customers": 442,
+      "active_customers": 174,
+      "retention_pct": 39.37
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 2,
+      "cohort_customers": 442,
+      "active_customers": 164,
+      "retention_pct": 37.1
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 3,
+      "cohort_customers": 442,
+      "active_customers": 165,
+      "retention_pct": 37.33
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 4,
+      "cohort_customers": 442,
+      "active_customers": 159,
+      "retention_pct": 35.97
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 5,
+      "cohort_customers": 442,
+      "active_customers": 168,
+      "retention_pct": 38.01
+    },
+    {
+      "cohort_quarter": "1995-01-01",
+      "quarter_offset": 6,
+      "cohort_customers": 442,
+      "active_customers": 159,
+      "retention_pct": 35.97
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 0,
+      "cohort_customers": 296,
+      "active_customers": 296,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 1,
+      "cohort_customers": 296,
+      "active_customers": 122,
+      "retention_pct": 41.22
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 2,
+      "cohort_customers": 296,
+      "active_customers": 127,
+      "retention_pct": 42.91
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 3,
+      "cohort_customers": 296,
+      "active_customers": 108,
+      "retention_pct": 36.49
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 4,
+      "cohort_customers": 296,
+      "active_customers": 103,
+      "retention_pct": 34.8
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 5,
+      "cohort_customers": 296,
+      "active_customers": 112,
+      "retention_pct": 37.84
+    },
+    {
+      "cohort_quarter": "1995-04-01",
+      "quarter_offset": 6,
+      "cohort_customers": 296,
+      "active_customers": 118,
+      "retention_pct": 39.86
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 0,
+      "cohort_customers": 187,
+      "active_customers": 187,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 1,
+      "cohort_customers": 187,
+      "active_customers": 63,
+      "retention_pct": 33.69
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 2,
+      "cohort_customers": 187,
+      "active_customers": 70,
+      "retention_pct": 37.43
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 3,
+      "cohort_customers": 187,
+      "active_customers": 58,
+      "retention_pct": 31.02
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 4,
+      "cohort_customers": 187,
+      "active_customers": 63,
+      "retention_pct": 33.69
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 5,
+      "cohort_customers": 187,
+      "active_customers": 54,
+      "retention_pct": 28.88
+    },
+    {
+      "cohort_quarter": "1995-07-01",
+      "quarter_offset": 6,
+      "cohort_customers": 187,
+      "active_customers": 58,
+      "retention_pct": 31.02
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 0,
+      "cohort_customers": 133,
+      "active_customers": 133,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 1,
+      "cohort_customers": 133,
+      "active_customers": 51,
+      "retention_pct": 38.35
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 2,
+      "cohort_customers": 133,
+      "active_customers": 41,
+      "retention_pct": 30.83
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 3,
+      "cohort_customers": 133,
+      "active_customers": 44,
+      "retention_pct": 33.08
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 4,
+      "cohort_customers": 133,
+      "active_customers": 53,
+      "retention_pct": 39.85
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 5,
+      "cohort_customers": 133,
+      "active_customers": 39,
+      "retention_pct": 29.32
+    },
+    {
+      "cohort_quarter": "1995-10-01",
+      "quarter_offset": 6,
+      "cohort_customers": 133,
+      "active_customers": 41,
+      "retention_pct": 30.83
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 0,
+      "cohort_customers": 81,
+      "active_customers": 81,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 1,
+      "cohort_customers": 81,
+      "active_customers": 29,
+      "retention_pct": 35.8
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 2,
+      "cohort_customers": 81,
+      "active_customers": 26,
+      "retention_pct": 32.1
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 3,
+      "cohort_customers": 81,
+      "active_customers": 25,
+      "retention_pct": 30.86
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 4,
+      "cohort_customers": 81,
+      "active_customers": 22,
+      "retention_pct": 27.16
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 5,
+      "cohort_customers": 81,
+      "active_customers": 27,
+      "retention_pct": 33.33
+    },
+    {
+      "cohort_quarter": "1996-01-01",
+      "quarter_offset": 6,
+      "cohort_customers": 81,
+      "active_customers": 28,
+      "retention_pct": 34.57
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 0,
+      "cohort_customers": 61,
+      "active_customers": 61,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 1,
+      "cohort_customers": 61,
+      "active_customers": 10,
+      "retention_pct": 16.39
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 2,
+      "cohort_customers": 61,
+      "active_customers": 17,
+      "retention_pct": 27.87
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 3,
+      "cohort_customers": 61,
+      "active_customers": 19,
+      "retention_pct": 31.15
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 4,
+      "cohort_customers": 61,
+      "active_customers": 14,
+      "retention_pct": 22.95
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 5,
+      "cohort_customers": 61,
+      "active_customers": 24,
+      "retention_pct": 39.34
+    },
+    {
+      "cohort_quarter": "1996-04-01",
+      "quarter_offset": 6,
+      "cohort_customers": 61,
+      "active_customers": 20,
+      "retention_pct": 32.79
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 0,
+      "cohort_customers": 36,
+      "active_customers": 36,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 1,
+      "cohort_customers": 36,
+      "active_customers": 11,
+      "retention_pct": 30.56
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 2,
+      "cohort_customers": 36,
+      "active_customers": 14,
+      "retention_pct": 38.89
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 3,
+      "cohort_customers": 36,
+      "active_customers": 12,
+      "retention_pct": 33.33
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 4,
+      "cohort_customers": 36,
+      "active_customers": 11,
+      "retention_pct": 30.56
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 5,
+      "cohort_customers": 36,
+      "active_customers": 12,
+      "retention_pct": 33.33
+    },
+    {
+      "cohort_quarter": "1996-07-01",
+      "quarter_offset": 6,
+      "cohort_customers": 36,
+      "active_customers": 11,
+      "retention_pct": 30.56
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 0,
+      "cohort_customers": 28,
+      "active_customers": 28,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 1,
+      "cohort_customers": 28,
+      "active_customers": 10,
+      "retention_pct": 35.71
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 2,
+      "cohort_customers": 28,
+      "active_customers": 6,
+      "retention_pct": 21.43
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 3,
+      "cohort_customers": 28,
+      "active_customers": 9,
+      "retention_pct": 32.14
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 4,
+      "cohort_customers": 28,
+      "active_customers": 12,
+      "retention_pct": 42.86
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 5,
+      "cohort_customers": 28,
+      "active_customers": 8,
+      "retention_pct": 28.57
+    },
+    {
+      "cohort_quarter": "1996-10-01",
+      "quarter_offset": 6,
+      "cohort_customers": 28,
+      "active_customers": 8,
+      "retention_pct": 28.57
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 0,
+      "cohort_customers": 14,
+      "active_customers": 14,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 1,
+      "cohort_customers": 14,
+      "active_customers": 5,
+      "retention_pct": 35.71
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 2,
+      "cohort_customers": 14,
+      "active_customers": 4,
+      "retention_pct": 28.57
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 3,
+      "cohort_customers": 14,
+      "active_customers": 3,
+      "retention_pct": 21.43
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 4,
+      "cohort_customers": 14,
+      "active_customers": 4,
+      "retention_pct": 28.57
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 5,
+      "cohort_customers": 14,
+      "active_customers": 1,
+      "retention_pct": 7.14
+    },
+    {
+      "cohort_quarter": "1997-01-01",
+      "quarter_offset": 6,
+      "cohort_customers": 14,
+      "active_customers": 4,
+      "retention_pct": 28.57
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 0,
+      "cohort_customers": 18,
+      "active_customers": 18,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 1,
+      "cohort_customers": 18,
+      "active_customers": 3,
+      "retention_pct": 16.67
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 2,
+      "cohort_customers": 18,
+      "active_customers": 4,
+      "retention_pct": 22.22
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 3,
+      "cohort_customers": 18,
+      "active_customers": 8,
+      "retention_pct": 44.44
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 4,
+      "cohort_customers": 18,
+      "active_customers": 5,
+      "retention_pct": 27.78
+    },
+    {
+      "cohort_quarter": "1997-04-01",
+      "quarter_offset": 5,
+      "cohort_customers": 18,
+      "active_customers": 4,
+      "retention_pct": 22.22
+    },
+    {
+      "cohort_quarter": "1997-07-01",
+      "quarter_offset": 0,
+      "cohort_customers": 8,
+      "active_customers": 8,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1997-07-01",
+      "quarter_offset": 1,
+      "cohort_customers": 8,
+      "active_customers": 2,
+      "retention_pct": 25.0
+    },
+    {
+      "cohort_quarter": "1997-07-01",
+      "quarter_offset": 2,
+      "cohort_customers": 8,
+      "active_customers": 5,
+      "retention_pct": 62.5
+    },
+    {
+      "cohort_quarter": "1997-07-01",
+      "quarter_offset": 3,
+      "cohort_customers": 8,
+      "active_customers": 1,
+      "retention_pct": 12.5
+    },
+    {
+      "cohort_quarter": "1997-07-01",
+      "quarter_offset": 4,
+      "cohort_customers": 8,
+      "active_customers": 1,
+      "retention_pct": 12.5
+    },
+    {
+      "cohort_quarter": "1997-10-01",
+      "quarter_offset": 0,
+      "cohort_customers": 6,
+      "active_customers": 6,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1997-10-01",
+      "quarter_offset": 2,
+      "cohort_customers": 6,
+      "active_customers": 2,
+      "retention_pct": 33.33
+    },
+    {
+      "cohort_quarter": "1998-01-01",
+      "quarter_offset": 0,
+      "cohort_customers": 4,
+      "active_customers": 4,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1998-01-01",
+      "quarter_offset": 1,
+      "cohort_customers": 4,
+      "active_customers": 3,
+      "retention_pct": 75.0
+    },
+    {
+      "cohort_quarter": "1998-01-01",
+      "quarter_offset": 2,
+      "cohort_customers": 4,
+      "active_customers": 2,
+      "retention_pct": 50.0
+    },
+    {
+      "cohort_quarter": "1998-04-01",
+      "quarter_offset": 0,
+      "cohort_customers": 5,
+      "active_customers": 5,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_quarter": "1998-07-01",
+      "quarter_offset": 0,
+      "cohort_customers": 2,
+      "active_customers": 2,
+      "retention_pct": 100.0
+    }
+  ]
+}

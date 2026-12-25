@@ -1,0 +1,106 @@
+{
+  "datasets": [
+    {
+      "name": "retail_kpis",
+      "displayName": "Retail KPI Summary",
+      "query": "SELECT COUNT(DISTINCT order_key) AS total_orders, ROUND(SUM(net_revenue) / 1e6, 2) AS total_net_revenue_musd, ROUND(AVG(is_on_time) * 100.0, 2) AS on_time_sla_pct, ROUND(AVG(CASE WHEN return_flag = 'R' THEN 1.0 ELSE 0.0 END) * 100.0, 2) AS return_rate_pct FROM workspace.portfolio_retail_gold.fact_order_lines"
+    },
+    {
+      "name": "monthly_trend",
+      "displayName": "Monthly Net Revenue Trend",
+      "query": "SELECT order_month, ROUND(SUM(net_revenue_musd), 2) AS net_revenue_musd, SUM(total_orders) AS total_orders FROM workspace.portfolio_retail_gold.mart_monthly_kpis GROUP BY order_month ORDER BY order_month"
+    },
+    {
+      "name": "region_sla",
+      "displayName": "Regional & Carrier SLA",
+      "query": "SELECT ship_mode, region_name, shipments, on_time_pct, net_revenue_musd FROM workspace.portfolio_retail_gold.mart_supply_chain_sla ORDER BY net_revenue_musd DESC"
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Retail & Supply Chain Lakehouse",
+      "layout": [
+        {
+          "widget": {
+            "name": "banner_intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Enterprise Retail & Supply Chain Lakehouse",
+                "",
+                "Live Databricks Medallion pipeline (`Bronze -> Silver DQ + SCD2 -> Gold Star Schema -> Unity Catalog Metric View`) over TPC-H & Retail datasets."
+              ]
+            }
+          },
+          "position": { "x": 0, "y": 0, "width": 6, "height": 2 }
+        },
+        {
+          "widget": {
+            "name": "kpi_rev",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "retail_kpis",
+                  "fields": [{ "name": "total_net_revenue_musd", "expression": "`total_net_revenue_musd`" }],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": { "value": { "fieldName": "total_net_revenue_musd", "displayName": "Net Revenue ($M)" } },
+              "frame": { "showTitle": true, "title": "Net Revenue ($M)" }
+            }
+          },
+          "position": { "x": 0, "y": 2, "width": 2, "height": 3 }
+        },
+        {
+          "widget": {
+            "name": "kpi_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "retail_kpis",
+                  "fields": [{ "name": "total_orders", "expression": "`total_orders`" }],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": { "value": { "fieldName": "total_orders", "displayName": "Total Orders" } },
+              "frame": { "showTitle": true, "title": "Distinct Orders" }
+            }
+          },
+          "position": { "x": 2, "y": 2, "width": 2, "height": 3 }
+        },
+        {
+          "widget": {
+            "name": "kpi_sla",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "retail_kpis",
+                  "fields": [{ "name": "on_time_sla_pct", "expression": "`on_time_sla_pct`" }],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": { "value": { "fieldName": "on_time_sla_pct", "displayName": "On-Time SLA %" } },
+              "frame": { "showTitle": true, "title": "On-Time Delivery SLA (%)" }
+            }
+          },
+          "position": { "x": 4, "y": 2, "width": 2, "height": 3 }
+        }
+      ]
+    }
+  ]
+}

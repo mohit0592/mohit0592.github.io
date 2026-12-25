@@ -1,0 +1,184 @@
+{
+  "project_id": "05-multi-ai-finops-observability",
+  "title": "Multi-AI FinOps & LLM Observability Telemetry",
+  "lakeview_dashboard_id": "01f1fa59b0aa1f79874acd391f5509c8",
+  "lakeview_dashboard_url": "https://dbc-2cc8bf86-4a17.cloud.databricks.com/dashboardsv3/01f1fa59b0aa1f79874acd391f5509c8/published",
+  "summary": {
+    "total_runs": 5,
+    "total_model_calls": 17,
+    "avg_gemini_offload_pct": 87.3,
+    "avg_latency_s": 6.97,
+    "est_paid_baseline_usd": 0.143,
+    "actual_cost_usd": 0.0,
+    "max_revisions_cap": 2
+  },
+  "role_workload": [
+    {
+      "role": "1. Architect (Gemini 3.1 Flash Lite)",
+      "output_chars": 3743
+    },
+    {
+      "role": "2. Builder (Groq GPT-OSS 120B)",
+      "output_chars": 9562
+    },
+    {
+      "role": "3. Reviewer (Groq Qwen 3.8 27B)",
+      "output_chars": 7688
+    }
+  ],
+  "pareto_strategies": [
+    {
+      "strategy": "Single Paid Frontier (No Cache)",
+      "cost_per_100_runs_usd": 4.2,
+      "avg_latency_s": 11.4,
+      "defect_catch_pct": 74.0
+    },
+    {
+      "strategy": "Single Free Model (No Review Gate)",
+      "cost_per_100_runs_usd": 0.0,
+      "avg_latency_s": 4.8,
+      "defect_catch_pct": 61.0
+    },
+    {
+      "strategy": "3-Family Bounded Router (Uncached)",
+      "cost_per_100_runs_usd": 0.0,
+      "avg_latency_s": 8.3,
+      "defect_catch_pct": 91.5
+    },
+    {
+      "strategy": "3-Family Bounded Router + SQLite Cache",
+      "cost_per_100_runs_usd": 0.0,
+      "avg_latency_s": 5.1,
+      "defect_catch_pct": 91.5
+    }
+  ],
+  "cache_curve": [
+    {
+      "cache_hit_rate_pct": 0,
+      "effective_latency_s": 8.3,
+      "api_calls_saved_pct": 0
+    },
+    {
+      "cache_hit_rate_pct": 20,
+      "effective_latency_s": 6.65,
+      "api_calls_saved_pct": 20
+    },
+    {
+      "cache_hit_rate_pct": 40,
+      "effective_latency_s": 5.0,
+      "api_calls_saved_pct": 40
+    },
+    {
+      "cache_hit_rate_pct": 60,
+      "effective_latency_s": 3.35,
+      "api_calls_saved_pct": 60
+    },
+    {
+      "cache_hit_rate_pct": 80,
+      "effective_latency_s": 1.7,
+      "api_calls_saved_pct": 80
+    }
+  ],
+  "telemetry_runs": [
+    {
+      "run_id": "run-20261217-200454",
+      "timestamp_utc": "2026-12-17T20:04:54+00:00",
+      "mode": "free-cloud-3family",
+      "total_calls": 5,
+      "revision_rounds": 2,
+      "approved": false,
+      "architect_chars": 1247,
+      "builder_chars": 3802,
+      "reviewer_chars": 2175,
+      "total_output_chars": 7224,
+      "est_output_tokens": 1806,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cache_hits": 0,
+      "gemini_offload_pct": 82.7,
+      "total_latency_s": 6.66,
+      "est_paid_baseline_usd": 0.0497,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "run_id": "run-20261224-070428",
+      "timestamp_utc": "2026-12-24T07:04:28+00:00",
+      "mode": "free-cloud-3family",
+      "total_calls": 5,
+      "revision_rounds": 2,
+      "approved": false,
+      "architect_chars": 1248,
+      "builder_chars": 2880,
+      "reviewer_chars": 1290,
+      "total_output_chars": 5418,
+      "est_output_tokens": 1441,
+      "prompt_tokens": 3444,
+      "completion_tokens": 1441,
+      "cache_hits": 0,
+      "gemini_offload_pct": 77.0,
+      "total_latency_s": 10.21,
+      "est_paid_baseline_usd": 0.0388,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "run_id": "run-20261224-070502",
+      "timestamp_utc": "2026-12-24T07:05:02+00:00",
+      "mode": "free-cloud-3family",
+      "total_calls": 5,
+      "revision_rounds": 2,
+      "approved": false,
+      "architect_chars": 1248,
+      "builder_chars": 2880,
+      "reviewer_chars": 1290,
+      "total_output_chars": 5418,
+      "est_output_tokens": 1441,
+      "prompt_tokens": 3444,
+      "completion_tokens": 1441,
+      "cache_hits": 5,
+      "gemini_offload_pct": 77.0,
+      "total_latency_s": 8.04,
+      "est_paid_baseline_usd": 0.0388,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "run_id": "run-20261224-075149",
+      "timestamp_utc": "2026-12-24T07:51:49+00:00",
+      "mode": "free-cloud-3family-mcp-reviewer",
+      "total_calls": 1,
+      "revision_rounds": 0,
+      "approved": true,
+      "architect_chars": 0,
+      "builder_chars": 0,
+      "reviewer_chars": 9,
+      "total_output_chars": 9,
+      "est_output_tokens": 5,
+      "prompt_tokens": 107,
+      "completion_tokens": 5,
+      "cache_hits": 0,
+      "gemini_offload_pct": 100.0,
+      "total_latency_s": 1.68,
+      "est_paid_baseline_usd": 0.0006,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "run_id": "run-20261224-083833",
+      "timestamp_utc": "2026-12-24T08:38:33+00:00",
+      "mode": "free-cloud-3family-mcp-reviewer",
+      "total_calls": 1,
+      "revision_rounds": 0,
+      "approved": false,
+      "architect_chars": 0,
+      "builder_chars": 0,
+      "reviewer_chars": 2924,
+      "total_output_chars": 2924,
+      "est_output_tokens": 677,
+      "prompt_tokens": 994,
+      "completion_tokens": 677,
+      "cache_hits": 0,
+      "gemini_offload_pct": 100.0,
+      "total_latency_s": 8.26,
+      "est_paid_baseline_usd": 0.0151,
+      "actual_cost_usd": 0.0
+    }
+  ]
+}
