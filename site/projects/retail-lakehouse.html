@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 01: Enterprise Retail &amp; Supply Chain Lakehouse — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/01-databricks-retail-lakehouse" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 01 · Databricks Medallion + Unity Catalog Metric Views + AI/BI Lakeview</div>
+    <h1>Enterprise Retail &amp; Supply Chain Lakehouse</h1>
+    <p class="lead">End-to-end Bronze → Silver (Data Quality Quarantine + SCD Type 2 Delta MERGE) → Gold Star Schema, Unity Catalog YAML Metric View (<code>MEASURE()</code>), and published Databricks AI/BI Lakeview dashboard.</p>
+    <div class="cta-row" style="margin-bottom:24px;">
+      <a class="btn btn-primary btn-sm" id="lv-link" href="#" target="_blank" rel="noopener">Open Published Databricks Lakeview</a>
+      <a class="btn btn-sm" href="../sql-playground.html">Query Gold Tables in Browser SQL</a>
+    </div>
+
+    <div class="impact-strip" id="p1-kpis"></div>
+
+    <div class="two-col">
+      <div class="panel"><h3>Monthly Net Revenue &amp; On-Time SLA %</h3><div id="chart-monthly" class="chart-box"></div></div>
+      <div class="panel"><h3>Regional Revenue (Unity Catalog Metric View)</h3><div id="chart-region" class="chart-box"></div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="panel"><h3>Supply Chain SLA by Ship Mode</h3><div id="chart-sla" class="chart-box"></div></div>
+      <div class="panel"><h3>Customer Segment Mix (SCD2 Current)</h3><div id="chart-seg" class="chart-box"></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <h3>Unity Catalog Metric View Contract (<code>mv_retail_executive_kpis</code>)</h3>
+      <pre>CREATE OR REPLACE VIEW workspace.portfolio_retail_gold.mv_retail_executive_kpis
+WITH METRICS LANGUAGE YAML
+AS $$
+version: 1.1
+source: workspace.portfolio_retail_gold.fact_order_lines
+dimensions: [order_month, region_name, market_segment, ship_mode]
+measures:
+  - name: total_orders       expr: COUNT(DISTINCT order_key)
+  - name: net_revenue        expr: SUM(net_revenue)
+  - name: on_time_sla_pct    expr: AVG(is_on_time) * 100.0
+  - name: return_rate_pct    expr: AVG(CASE WHEN return_flag = 'R' THEN 1.0 ELSE 0.0 END) * 100.0
+$$;</pre>
+    </div>
+  </main>
+  <script>
+    fetch("../data/retail_gold.json").then((r) => r.json()).then((d) => {
+      const lv = document.getElementById("lv-link");
+      if (d.lakeview_dashboard_url) lv.href = d.lakeview_dashboard_url;
+      const c = d.pipeline_counts;
+      document.getElementById("p1-kpis").innerHTML = [
+        [c.bronze_lineitems.toLocaleString(), "Bronze Line Items Ingested"],
+        [c.silver_lines.toLocaleString(), "Silver Cleansed Lines"],
+        [c.dq_quarantined.toLocaleString(), "DQ Anomalies Quarantined"],
+        [c.scd2_closed_versions.toLocaleString(), "SCD Type 2 Version Closures"],
+        [c.gold_fact_rows.toLocaleString(), "Gold Fact Rows"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      PortfolioCharts.render("chart-monthly", (p) => ({
+        legend: { data: ["Net Revenue ($M)", "On-Time SLA %"], textStyle: { color: p.text } },
+        xAxis: { type: "category", data: d.monthly_kpis.map((x) => x.order_month.slice(0, 7)), axisLabel: { color: p.muted } },
+        yAxis: [
+          { type: "value", name: "$M", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+          { type: "value", name: "SLA %", min: 0, max: 100, axisLabel: { color: p.muted }, splitLine: { show: false } },
+        ],
+        series: [
+          { name: "Net Revenue ($M)", type: "bar", data: d.monthly_kpis.map((x) => x.net_revenue_musd), itemStyle: { color: p.accent } },
+          { name: "On-Time SLA %", type: "line", yAxisIndex: 1, smooth: true, data: d.monthly_kpis.map((x) => x.on_time_sla_pct), itemStyle: { color: p.green } },
+        ],
+      }));
+
+      PortfolioCharts.render("chart-region", (p) => ({
+        xAxis: { type: "category", data: d.metric_view_by_region.map((x) => x.region_name), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "$M", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ name: "Net Revenue ($M)", type: "bar", data: d.metric_view_by_region.map((x) => x.net_revenue_musd), itemStyle: { color: p.purple } }],
+      }));
+
+      PortfolioCharts.render("chart-sla", (p) => ({
+        xAxis: { type: "category", data: d.sla_by_mode.map((x) => x.ship_mode), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "On-Time %", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ name: "On-Time SLA %", type: "bar", data: d.sla_by_mode.map((x) => x.on_time_pct), itemStyle: { color: p.green } }],
+      }));
+
+      PortfolioCharts.render("chart-seg", (p) => ({
+        tooltip: { trigger: "item" },
+        series: [{
+          type: "pie", radius: ["45%", "72%"], label: { color: p.text },
+          data: d.segment_kpis.map((x) => ({ name: x.market_segment, value: x.net_revenue_musd })),
+        }],
+      }));
+    });
+  </script>
+</body>
+</html>
