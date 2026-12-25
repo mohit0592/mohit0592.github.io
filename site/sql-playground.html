@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>In-Browser SQL Playground (DuckDB-Wasm) — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../index.html#projects">All Projects</a>
+        <a class="active" href="sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io" target="_blank" rel="noopener">GitHub Repo</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Live Zero-Backend SQL Engine · Single-Threaded DuckDB-Wasm</div>
+    <h1>In-Browser Gold Layer SQL Playground</h1>
+    <p class="lead">Query Mohit's verified exported Gold tables (<code>maang_financials</code>, <code>retail_monthly_kpis</code>, <code>ev_expansion_priority</code>, <code>streaming_cohorts</code>, <code>us_tech_sponsorship</code>) directly in your browser with zero server or login.</p>
+
+    <div class="metric-pill" id="sql-status">Initializing DuckDB-Wasm engine...</div>
+
+    <div class="filter-bar" id="sql-presets"></div>
+
+    <div class="panel">
+      <textarea id="sql-input" rows="5" style="width:100%; background:#070c17; color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:var(--font-mono); font-size:0.88rem;"></textarea>
+      <div class="cta-row" style="margin-top:12px;">
+        <button id="run-sql-btn" class="btn btn-primary btn-sm" type="button">Run SQL Query</button>
+      </div>
+      <div id="sql-result" style="margin-top:18px;"></div>
+    </div>
+  </main>
+
+  <script src="../assets/js/sql-playground.js"></script>
+</body>
+</html>

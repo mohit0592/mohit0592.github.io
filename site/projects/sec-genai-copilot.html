@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 04: MAANG SEC Financial Lakehouse + NL2SQL Copilot — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/04-sec-genai-financial-lakehouse" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 04 · Official SEC EDGAR 10-K XBRL + Governed NL2SQL Copilot</div>
+    <h1>MAANG Financial Lakehouse &amp; AI CapEx Copilot</h1>
+    <p class="lead">Live 10-K XBRL financials across <strong>AAPL, MSFT, GOOGL, AMZN, META, NVDA, NFLX, TSLA</strong> powering a Unity Catalog Metric View and a read-only AST-guardrailed NL2SQL analyst.</p>
+
+    <div class="impact-strip" id="p4-kpis"></div>
+
+    <div class="two-col">
+      <div class="panel"><h3>AI Infrastructure CapEx Trajectory ($B)</h3><div id="chart-capex" class="chart-box-tall"></div></div>
+      <div class="panel"><h3>Latest FY Revenue vs Operating Margin %</h3><div id="chart-margin" class="chart-box-tall"></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <h3>Interactive Governed NL2SQL Copilot Traces (Zero-Hallucination Grounded)</h3>
+      <p class="muted">Select an executive question (or the blocked adversarial SQL injection test) to inspect the compiled SQL, guardrail verdict, and verified SEC 10-K rows:</p>
+      <div class="filter-bar" id="nl2sql-buttons"></div>
+      <div id="nl2sql-output"></div>
+    </div>
+  </main>
+  <script>
+    fetch("../data/sec_financials.json").then((r) => r.json()).then((d) => {
+      const latestYr = d.max_fiscal_year;
+      const latestRows = d.financials.filter((x) => x.fiscal_year === latestYr);
+      const totalRev = latestRows.reduce((s, x) => s + (x.revenue_busd || 0), 0).toFixed(0);
+      const totalCapex = latestRows.reduce((s, x) => s + (x.capex_busd || 0), 0).toFixed(0);
+      document.getElementById("p4-kpis").innerHTML = [
+        [`${d.company_count}`, "MAANG & AI Leaders"],
+        [`${d.row_count}`, "Verified 10-K Company-Years"],
+        [`$${totalRev}B`, `FY${latestYr} Combined Revenue`],
+        [`$${totalCapex}B`, `FY${latestYr} Combined AI/Cloud CapEx`],
+        [`${d.nl2sql_traces.length}`, "Verified NL2SQL Traces"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      const years = [...new Set(d.financials.map((x) => x.fiscal_year))].sort();
+      const topTickers = ["AMZN", "MSFT", "GOOGL", "META", "AAPL", "NVDA", "TSLA", "NFLX"];
+      PortfolioCharts.render("chart-capex", (p) => ({
+        legend: { data: topTickers, textStyle: { color: p.text } },
+        xAxis: { type: "category", data: years, axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "CapEx ($B)", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: topTickers.map((t) => ({
+          name: t, type: "line", smooth: true,
+          data: years.map((y) => {
+            const row = d.financials.find((r) => r.ticker === t && r.fiscal_year === y);
+            return row ? row.capex_busd : null;
+          }),
+        })),
+      }));
+
+      PortfolioCharts.render("chart-margin", (p) => ({
+        legend: { data: ["Revenue ($B)", "Operating Margin %"], textStyle: { color: p.text } },
+        xAxis: { type: "category", data: latestRows.map((x) => x.ticker), axisLabel: { color: p.muted } },
+        yAxis: [
+          { type: "value", name: "$B", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+          { type: "value", name: "Margin %", axisLabel: { color: p.muted }, splitLine: { show: false } },
+        ],
+        series: [
+          { name: "Revenue ($B)", type: "bar", data: latestRows.map((x) => x.revenue_busd), itemStyle: { color: p.accent } },
+          { name: "Operating Margin %", type: "line", yAxisIndex: 1, data: latestRows.map((x) => x.operating_margin_pct), itemStyle: { color: p.green } },
+        ],
+      }));
+
+      const allTraces = [...d.nl2sql_traces, d.guardrail_demo_blocked];
+      const btnWrap = document.getElementById("nl2sql-buttons");
+      const outWrap = document.getElementById("nl2sql-output");
+
+      function showTrace(t) {
+        const rows = t.rows || [];
+        const cols = rows.length ? Object.keys(rows[0]) : [];
+        const tableHtml = rows.length
+          ? `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(0, 10).map((r) => `<tr>${cols.map((c) => `<td>${r[c]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+          : `<div class="metric-pill" style="color:var(--danger); border-color:var(--danger);">Blocked by SQL Guardrail — 0 rows executed.</div>`;
+        outWrap.innerHTML = `
+          <div class="metric-pill">${t.guardrail_status}</div>
+          <pre>${t.sql}</pre>
+          <p>${t.grounded_answer || "Blocked adversarial statement safely."}</p>
+          ${tableHtml}`;
+      }
+
+      btnWrap.innerHTML = allTraces.map((t, i) =>
+        `<button class="pill ${i === 0 ? 'active' : ''}" data-idx="${i}" type="button">${t.verified ? `Q${i + 1}: ${t.question.slice(0, 48)}...` : 'Security Test: DROP TABLE'}</button>`
+      ).join("");
+      btnWrap.querySelectorAll(".pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          btnWrap.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          showTrace(allTraces[Number(b.dataset.idx)]);
+        });
+      });
+      showTrace(allTraces[0]);
+    });
+  </script>
+</body>
+</html>

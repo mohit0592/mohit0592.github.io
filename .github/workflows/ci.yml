@@ -1,0 +1,39 @@
+name: Portfolio CI & Privacy Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests-and-privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run pytest (privacy guard, math/ML, NL2SQL, site integrity)
+        run: python -m pytest tests/ -v
+
+  dbt-analytics-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dbt-duckdb
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-duckdb pandas
+      - name: Prepare EV/Mobility data and run dbt build
+        run: |
+          python projects/02-ev-mobility-dbt-forecasting/etl/prepare_data.py
+          cd projects/02-ev-mobility-dbt-forecasting/dbt_project
+          dbt build --no-partial-parse --profiles-dir .

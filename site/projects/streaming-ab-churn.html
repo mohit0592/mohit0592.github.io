@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 03: Streaming Engagement, CUPED A/B &amp; Churn ML — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/03-streaming-ab-experimentation-churn" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 03 · Statistical A/B Experimentation (CUPED) + Churn ML</div>
+    <h1>Streaming Engagement, CUPED A/B &amp; Churn Intelligence</h1>
+    <p class="lead" id="p3-desc">Calibrated 50,000-user streaming behavioral telemetry evaluating Personalized Home Rail v2 via SRM checks, CUPED variance reduction, BH-FDR guardrails, and Churn Propensity ML.</p>
+
+    <div class="impact-strip" id="p3-kpis"></div>
+
+    <div class="two-col">
+      <div class="panel"><h3>Subscription Cohort Retention (M0–M12)</h3><div id="chart-cohort" class="chart-box"></div></div>
+      <div class="panel"><h3>Churn Propensity Decile Lift (Top Decile Targeting)</h3><div id="chart-lift" class="chart-box"></div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="panel"><h3>Top Churn Drivers (Permutation Importance)</h3><div id="chart-drivers" class="chart-box"></div></div>
+      <div class="panel">
+        <h3>Guardrails &amp; Automated Ship Verdict</h3>
+        <div class="table-wrap"><table id="guardrail-table"><thead><tr><th>Guardrail Metric</th><th>Control</th><th>Treatment</th><th>Delta</th><th>BH-FDR p</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    fetch("../data/streaming_ab_churn.json").then((r) => r.json()).then((d) => {
+      const ab = d.ab_experiment;
+      const pm = ab.primary_metric_watch_mins;
+      const gbdt = d.churn_ml.models[1];
+      document.getElementById("p3-kpis").innerHTML = [
+        [`+${pm.cuped_lift} min`, "CUPED Watch-Time Lift"],
+        [`-${pm.variance_reduction_pct}%`, "CUPED Variance Reduction"],
+        [`${ab.decision_verdict}`, `SRM p=${ab.srm_check.p_value} (Clean 50/50)`],
+        [`${gbdt.roc_auc}`, "Churn GBDT ROC-AUC"],
+        [`${d.churn_ml.decile_lift[0].lift_vs_baseline}x`, "Top-Decile Churn Lift"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      document.querySelector("#guardrail-table tbody").innerHTML = ab.guardrails.map((g) =>
+        `<tr><td>${g.metric}</td><td>${g.control_val}</td><td>${g.treatment_val}</td><td>${g.delta_pp}</td><td>${g.bh_fdr_p}</td><td><span class="tag tag-green">${g.status}</span></td></tr>`
+      ).join("");
+
+      const tiers = ["Ad-Supported", "Standard", "Premium-4K"];
+      const months = [...new Set(d.cohort_retention.map((x) => `M${x.month_offset}`))];
+      PortfolioCharts.render("chart-cohort", (p) => ({
+        legend: { data: tiers, textStyle: { color: p.text } },
+        xAxis: { type: "category", data: months, axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "Retention %", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: tiers.map((t, i) => ({
+          name: t, type: "line", smooth: true,
+          data: d.cohort_retention.filter((x) => x.plan_tier === t).map((x) => x.retention_pct),
+          itemStyle: { color: [p.amber, p.accent, p.green][i] },
+        })),
+      }));
+
+      PortfolioCharts.render("chart-lift", (p) => ({
+        xAxis: { type: "category", data: d.churn_ml.decile_lift.map((x) => x.decile), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "Lift vs Avg", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ type: "bar", data: d.churn_ml.decile_lift.map((x) => x.lift_vs_baseline), itemStyle: { color: p.purple } }],
+      }));
+
+      PortfolioCharts.render("chart-drivers", (p) => ({
+        grid: { left: 150, right: 20, top: 20, bottom: 30 },
+        xAxis: { type: "value", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        yAxis: { type: "category", data: d.churn_ml.feature_importance.map((x) => x.feature).reverse(), axisLabel: { color: p.muted } },
+        series: [{ type: "bar", data: d.churn_ml.feature_importance.map((x) => x.importance).reverse(), itemStyle: { color: p.accent } }],
+      }));
+    });
+  </script>
+</body>
+</html>

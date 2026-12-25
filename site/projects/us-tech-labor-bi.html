@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 06: US Tech Labor &amp; Sponsorship Intelligence — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/06-us-tech-labor-market-bi" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 06 · Public USCIS H-1B Employer Data Hub + Entity Resolution</div>
+    <h1>US Tech Labor &amp; Sponsorship Market Intelligence</h1>
+    <p class="lead">100% public civic &amp; economic analytics using token-boundary entity resolution across subsidiary filings (e.g., AWS + Amazon.com Services, Waymo + Google) with zero personal job-search data.</p>
+
+    <div class="impact-strip" id="p6-kpis"></div>
+
+    <div class="two-col">
+      <div class="panel"><h3>Top Canonical Employers: Initial vs Continuing Approvals</h3><div id="chart-approvals" class="chart-box-tall"></div></div>
+      <div class="panel"><h3>Median Wage &amp; Approval Rate by Tech Tier</h3><div id="chart-tiers" class="chart-box-tall"></div></div>
+    </div>
+  </main>
+  <script>
+    fetch("../data/us_tech_labor.json").then((r) => r.json()).then((d) => {
+      const totalApp = d.companies.reduce((s, x) => s + x.total_approvals, 0);
+      const avgRate = (d.companies.reduce((s, x) => s + x.approval_rate_pct, 0) / d.companies.length).toFixed(1);
+      document.getElementById("p6-kpis").innerHTML = [
+        [`${d.raw_entities_count}`, "Subsidiary Filings Resolved"],
+        [`${d.resolved_companies_count}`, "Canonical Tech Employers"],
+        [totalApp.toLocaleString(), "FY2024 Approvals Analyzed"],
+        [`${avgRate}%`, "Mean Approval Rate"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      const top10 = d.companies.slice(0, 10);
+      PortfolioCharts.render("chart-approvals", (p) => ({
+        legend: { data: ["Initial Approvals", "Continuing Approvals"], textStyle: { color: p.text } },
+        xAxis: { type: "category", data: top10.map((x) => x.canonical_company), axisLabel: { color: p.muted, rotate: 20 } },
+        yAxis: { type: "value", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [
+          { name: "Initial Approvals", type: "bar", stack: "a", data: top10.map((x) => x.initial_approvals), itemStyle: { color: p.accent } },
+          { name: "Continuing Approvals", type: "bar", stack: "a", data: top10.map((x) => x.continuing_approvals), itemStyle: { color: p.green } },
+        ],
+      }));
+
+      PortfolioCharts.render("chart-tiers", (p) => ({
+        xAxis: { type: "category", data: d.tier_summary.map((x) => x.tier), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "Avg Median Wage ($)", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ type: "bar", data: d.tier_summary.map((x) => x.avg_median_wage_usd), itemStyle: { color: p.purple } }],
+      }));
+    });
+  </script>
+</body>
+</html>

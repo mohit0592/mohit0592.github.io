@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 05: Multi-AI FinOps &amp; LLM Observability — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/05-multi-ai-finops-observability" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 05 · LLM FinOps + Bounded 3-Family Router + Databricks Lakeview</div>
+    <h1>Multi-AI FinOps &amp; LLM Observability Telemetry</h1>
+    <p class="lead">Production FinOps &amp; observability case study for a $0 3-family AI orchestration loop (Gemini 3.1 Architect → Groq GPT-OSS 120B Builder → Groq Qwen 3.8 27B Reviewer, bounded at <code>max_revisions=2</code>, SQLite cache, zero PII logged).</p>
+    <div class="cta-row" style="margin-bottom:24px;">
+      <a class="btn btn-primary btn-sm" id="lv-finops" href="#" target="_blank" rel="noopener">Open Databricks Lakeview FinOps Dashboard</a>
+    </div>
+
+    <div class="impact-strip" id="p5-kpis"></div>
+
+    <div class="two-col">
+      <div class="panel"><h3>Strategy Pareto: Cost vs Defect-Catch Quality</h3><div id="chart-pareto" class="chart-box"></div></div>
+      <div class="panel"><h3>Workload Offload by AI Family (Output Chars)</h3><div id="chart-roles" class="chart-box"></div></div>
+    </div>
+  </main>
+  <script>
+    fetch("../data/ai_finops.json").then((r) => r.json()).then((d) => {
+      document.getElementById("lv-finops").href = d.lakeview_dashboard_url;
+      const s = d.summary;
+      document.getElementById("p5-kpis").innerHTML = [
+        [`${s.total_runs}`, "Logged Telemetry Runs"],
+        [`${s.avg_gemini_offload_pct}%`, "Frontier Quota Offloaded"],
+        [`${s.avg_latency_s}s`, "Average End-to-End Latency"],
+        [`$${s.actual_cost_usd.toFixed(2)}`, `Actual Cost (vs $${s.est_paid_baseline_usd})`],
+        [`${s.max_revisions_cap}`, "Hard Revision Cap"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      PortfolioCharts.render("chart-pareto", (p) => ({
+        xAxis: { type: "category", data: d.pareto_strategies.map((x) => x.strategy), axisLabel: { color: p.muted, interval: 0, rotate: 12 } },
+        yAxis: [
+          { type: "value", name: "Defect Catch %", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+          { type: "value", name: "$ / 100 Runs", axisLabel: { color: p.muted }, splitLine: { show: false } },
+        ],
+        series: [
+          { name: "Defect Catch %", type: "bar", data: d.pareto_strategies.map((x) => x.defect_catch_pct), itemStyle: { color: p.green } },
+          { name: "Cost ($/100)", type: "line", yAxisIndex: 1, data: d.pareto_strategies.map((x) => x.cost_per_100_runs_usd), itemStyle: { color: p.red } },
+        ],
+      }));
+
+      PortfolioCharts.render("chart-roles", (p) => ({
+        tooltip: { trigger: "item" },
+        series: [{
+          type: "pie", radius: ["45%", "72%"], label: { color: p.text },
+          data: d.role_workload.map((x) => ({ name: x.role, value: x.output_chars })),
+        }],
+      }));
+    });
+  </script>
+</body>
+</html>

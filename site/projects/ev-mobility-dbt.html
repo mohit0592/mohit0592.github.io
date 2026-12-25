@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project 02: EV Charging &amp; Mobility Demand Forecasting (dbt + ML) — Mohit Agrawal</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts-common.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-dot"></span>Mohit Agrawal</a>
+      <div class="nav-links">
+        <a href="../../index.html#projects">All Projects</a>
+        <a href="../sql-playground.html">SQL Playground</a>
+        <a href="https://github.com/mohit0592/mohit0592.github.io/tree/main/projects/02-ev-mobility-dbt-forecasting" target="_blank" rel="noopener">GitHub Code</a>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container" style="padding-top:32px;">
+    <div class="eyebrow">Project 02 · dbt-duckdb Analytics Engineering + Rolling-Origin ML</div>
+    <h1>EV Charging &amp; Mobility Demand Forecasting</h1>
+    <p class="lead">Production <code>dbt-duckdb</code> project (7 staging/intermediate/mart models, 21/21 passing build &amp; data tests) paired with zero-leakage rolling-origin ML forecasting and US metro EV expansion priority scoring.</p>
+
+    <div class="impact-strip" id="p2-kpis"></div>
+
+    <div class="panel" style="margin-bottom:20px;">
+      <h3>dbt Model Lineage DAG (Extracted from <code>target/manifest.json</code>)</h3>
+      <div id="lineage-pills" class="tag-row"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel"><h3>7-Day Actual vs Predicted Demand (HistGradientBoosting)</h3><div id="chart-forecast" class="chart-box"></div></div>
+      <div class="panel"><h3>Rolling-Origin Model Comparison (RMSE)</h3><div id="chart-models" class="chart-box"></div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="panel"><h3>US State EV Infrastructure Expansion Priority</h3><div id="chart-ev" class="chart-box"></div></div>
+      <div class="panel"><h3>Permutation Feature Importance</h3><div id="chart-imp" class="chart-box"></div></div>
+    </div>
+  </main>
+  <script>
+    fetch("../data/ev_mobility.json").then((r) => r.json()).then((d) => {
+      const gbdt = d.model_comparison.find((m) => m.model === "HistGradientBoosting") || d.model_comparison[0];
+      const naive = d.model_comparison.find((m) => m.model.includes("Naive")) || d.model_comparison[0];
+      document.getElementById("p2-kpis").innerHTML = [
+        [`${d.dbt_summary.total_models}`, "dbt Models Built"],
+        ["21 / 21", "dbt Build & Data Tests Passed"],
+        [`${gbdt.rmse}`, `GBDT RMSE (vs ${naive.rmse} Naive)`],
+        [`${gbdt.mape_pct}%`, "Rolling-Origin MAPE"],
+        [`${d.detected_anomalies.length}`, "3-Sigma Surge Anomalies"],
+      ].map(([v, l]) => `<div class="kpi-card"><div class="kpi-val">${v}</div><div class="kpi-lbl">${l}</div></div>`).join("");
+
+      document.getElementById("lineage-pills").innerHTML = d.dbt_summary.lineage.nodes
+        .map((n) => `<span class="tag ${n.layer === 'marts' ? 'tag-green' : ''}">${n.layer}: ${n.name} (${n.materialized})</span>`)
+        .join("");
+
+      PortfolioCharts.render("chart-forecast", (p) => ({
+        legend: { data: ["Actual Trips", "Predicted Trips"], textStyle: { color: p.text } },
+        xAxis: { type: "category", data: d.forecast_7d.map((x) => x.trip_hour.slice(5, 16)), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [
+          { name: "Actual Trips", type: "line", data: d.forecast_7d.map((x) => x.trip_count), itemStyle: { color: p.accent } },
+          { name: "Predicted Trips", type: "line", data: d.forecast_7d.map((x) => x.predicted_trips), itemStyle: { color: p.green }, lineStyle: { type: "dashed" } },
+        ],
+      }));
+
+      PortfolioCharts.render("chart-models", (p) => ({
+        xAxis: { type: "category", data: d.model_comparison.map((x) => x.model), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "RMSE", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ type: "bar", data: d.model_comparison.map((x) => x.rmse), itemStyle: { color: p.purple } }],
+      }));
+
+      PortfolioCharts.render("chart-ev", (p) => ({
+        xAxis: { type: "category", data: d.ev_expansion_priority.map((x) => x.state_code), axisLabel: { color: p.muted } },
+        yAxis: { type: "value", name: "Priority Score", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        series: [{ type: "bar", data: d.ev_expansion_priority.map((x) => x.expansion_priority_score), itemStyle: { color: p.amber } }],
+      }));
+
+      PortfolioCharts.render("chart-imp", (p) => ({
+        grid: { left: 150, right: 20, top: 20, bottom: 30 },
+        xAxis: { type: "value", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
+        yAxis: { type: "category", data: d.feature_importance.map((x) => x.feature).reverse(), axisLabel: { color: p.muted } },
+        series: [{ type: "bar", data: d.feature_importance.map((x) => x.importance).reverse(), itemStyle: { color: p.accent } }],
+      }));
+    });
+  </script>
+</body>
+</html>
