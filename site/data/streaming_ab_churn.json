@@ -1,0 +1,400 @@
+{
+  "project_id": "03-streaming-ab-experimentation-churn",
+  "title": "Streaming Engagement, CUPED A/B Experimentation & Churn ML",
+  "data_disclosure": "Deterministic seeded 50,000-user streaming behavioral telemetry calibrated to subscription industry benchmarks.",
+  "user_count": 50000,
+  "ab_experiment": {
+    "experiment_name": "Personalized Home Rail v2 (50k Users)",
+    "sample_sizes": {
+      "control": 25009,
+      "treatment": 24991
+    },
+    "srm_check": {
+      "chi2": 0.0065,
+      "p_value": 0.9358,
+      "srm_detected": false
+    },
+    "primary_metric_watch_mins": {
+      "control_mean": 428.42,
+      "treatment_mean": 447.5,
+      "raw_lift": 19.09,
+      "raw_ci_95": [
+        15.98,
+        22.2
+      ],
+      "raw_p_value": 2.883e-33,
+      "cuped_theta": 0.7794,
+      "cuped_lift": 18.76,
+      "cuped_ci_95": [
+        17.32,
+        20.19
+      ],
+      "cuped_p_value": 7.893e-144,
+      "variance_reduction_pct": 78.72
+    },
+    "guardrails": [
+      {
+        "metric": "30-Day Churn Rate",
+        "control_val": 7.06,
+        "treatment_val": 5.81,
+        "delta_pp": -1.24,
+        "bh_fdr_p": 0.0,
+        "status": "PASS (Churn Reduced)"
+      },
+      {
+        "metric": "Rebuffer Rate (%)",
+        "control_val": 1.425,
+        "treatment_val": 1.432,
+        "delta_pp": 0.007,
+        "bh_fdr_p": 0.1011,
+        "status": "PASS (Within 0.05pp Guardrail)"
+      }
+    ],
+    "decision_verdict": "SHIP"
+  },
+  "churn_ml": {
+    "baseline_churn_rate_pct": 6.44,
+    "models": [
+      {
+        "model": "Logistic Regression",
+        "roc_auc": 0.7355,
+        "pr_auc": 0.1929,
+        "brier_score": 0.0566
+      },
+      {
+        "model": "HistGradientBoosting",
+        "roc_auc": 0.7229,
+        "pr_auc": 0.1694,
+        "brier_score": 0.0573
+      }
+    ],
+    "decile_lift": [
+      {
+        "decile": "D1",
+        "users": 1000,
+        "churn_rate_pct": 19.7,
+        "lift_vs_baseline": 3.06
+      },
+      {
+        "decile": "D2",
+        "users": 1000,
+        "churn_rate_pct": 10.9,
+        "lift_vs_baseline": 1.69
+      },
+      {
+        "decile": "D3",
+        "users": 1000,
+        "churn_rate_pct": 7.5,
+        "lift_vs_baseline": 1.16
+      },
+      {
+        "decile": "D4",
+        "users": 1000,
+        "churn_rate_pct": 7.4,
+        "lift_vs_baseline": 1.15
+      },
+      {
+        "decile": "D5",
+        "users": 1000,
+        "churn_rate_pct": 4.8,
+        "lift_vs_baseline": 0.75
+      },
+      {
+        "decile": "D6",
+        "users": 1000,
+        "churn_rate_pct": 4.5,
+        "lift_vs_baseline": 0.7
+      },
+      {
+        "decile": "D7",
+        "users": 1000,
+        "churn_rate_pct": 3.8,
+        "lift_vs_baseline": 0.59
+      },
+      {
+        "decile": "D8",
+        "users": 1000,
+        "churn_rate_pct": 2.4,
+        "lift_vs_baseline": 0.37
+      },
+      {
+        "decile": "D9",
+        "users": 1000,
+        "churn_rate_pct": 2.3,
+        "lift_vs_baseline": 0.36
+      },
+      {
+        "decile": "D10",
+        "users": 1000,
+        "churn_rate_pct": 1.1,
+        "lift_vs_baseline": 0.17
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "payment_failures_30d",
+        "importance": 0.001
+      },
+      {
+        "feature": "tenure_months",
+        "importance": 0.0005
+      },
+      {
+        "feature": "support_tickets_30d",
+        "importance": 0.0005
+      },
+      {
+        "feature": "pre_watch_mins",
+        "importance": 0.0001
+      },
+      {
+        "feature": "post_watch_mins",
+        "importance": -0.0
+      },
+      {
+        "feature": "plan_tier_Ad-Supported",
+        "importance": 0.0
+      },
+      {
+        "feature": "plan_tier_Premium-4K",
+        "importance": 0.0
+      }
+    ]
+  },
+  "cohort_retention": [
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 0,
+      "retention_pct": 100.0,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 1,
+      "retention_pct": 95.5,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 2,
+      "retention_pct": 91.2,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 3,
+      "retention_pct": 87.1,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 4,
+      "retention_pct": 83.2,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 5,
+      "retention_pct": 79.5,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 6,
+      "retention_pct": 75.9,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 7,
+      "retention_pct": 72.5,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 8,
+      "retention_pct": 69.3,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 9,
+      "retention_pct": 66.1,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 10,
+      "retention_pct": 63.2,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 11,
+      "retention_pct": 60.3,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Ad-Supported",
+      "month_offset": 12,
+      "retention_pct": 57.6,
+      "avg_watch_mins": 437.0
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 0,
+      "retention_pct": 100.0,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 1,
+      "retention_pct": 96.8,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 2,
+      "retention_pct": 93.7,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 3,
+      "retention_pct": 90.7,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 4,
+      "retention_pct": 87.8,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 5,
+      "retention_pct": 85.0,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 6,
+      "retention_pct": 82.3,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 7,
+      "retention_pct": 79.7,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 8,
+      "retention_pct": 77.2,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 9,
+      "retention_pct": 74.7,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 10,
+      "retention_pct": 72.3,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 11,
+      "retention_pct": 70.0,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Standard",
+      "month_offset": 12,
+      "retention_pct": 67.8,
+      "avg_watch_mins": 438.6
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 0,
+      "retention_pct": 100.0,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 1,
+      "retention_pct": 97.3,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 2,
+      "retention_pct": 94.6,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 3,
+      "retention_pct": 92.1,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 4,
+      "retention_pct": 89.6,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 5,
+      "retention_pct": 87.1,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 6,
+      "retention_pct": 84.8,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 7,
+      "retention_pct": 82.5,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 8,
+      "retention_pct": 80.2,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 9,
+      "retention_pct": 78.1,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 10,
+      "retention_pct": 75.9,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 11,
+      "retention_pct": 73.9,
+      "avg_watch_mins": 438.4
+    },
+    {
+      "plan_tier": "Premium-4K",
+      "month_offset": 12,
+      "retention_pct": 71.9,
+      "avg_watch_mins": 438.4
+    }
+  ]
+}
