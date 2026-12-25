@@ -57,7 +57,8 @@
       const years = [...new Set(d.financials.map((x) => x.fiscal_year))].sort();
       const topTickers = ["AMZN", "MSFT", "GOOGL", "META", "AAPL", "NVDA", "TSLA", "NFLX"];
       PortfolioCharts.render("chart-capex", (p) => ({
-        legend: { data: topTickers, textStyle: { color: p.text } },
+        grid: { top: 64, left: 52, right: 20, bottom: 32 },
+        legend: { data: topTickers, textStyle: { color: p.text }, top: 0 },
         xAxis: { type: "category", data: years, axisLabel: { color: p.muted } },
         yAxis: { type: "value", name: "CapEx ($B)", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
         series: topTickers.map((t) => ({
@@ -70,8 +71,9 @@
       }));
 
       PortfolioCharts.render("chart-margin", (p) => ({
-        legend: { data: ["Revenue ($B)", "Operating Margin %"], textStyle: { color: p.text } },
-        xAxis: { type: "category", data: latestRows.map((x) => x.ticker), axisLabel: { color: p.muted } },
+        grid: { top: 48, left: 52, right: 48, bottom: 32 },
+        legend: { data: ["Revenue ($B)", "Operating Margin %"], textStyle: { color: p.text }, top: 0 },
+        xAxis: { type: "category", data: latestRows.map((x) => x.ticker), axisLabel: { color: p.muted, interval: 0 } },
         yAxis: [
           { type: "value", name: "$B", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
           { type: "value", name: "Margin %", axisLabel: { color: p.muted }, splitLine: { show: false } },

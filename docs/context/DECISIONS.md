@@ -9,3 +9,8 @@
 - **Date:** 2026-12-24
 - **Decision:** Use single-threaded DuckDB-Wasm (plus a pure-JS fallback) rather than multi-threaded `SharedArrayBuffer` workers on GitHub Pages.
 - **Why:** GitHub Pages does not allow custom `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` headers required for `SharedArrayBuffer`.
+
+## ADR-003: Databricks Free Edition Serverless Capacity & Local DuckDB Medallion Mirror
+- **Date:** 2026-12-25
+- **Decision:** Keep full Databricks SQL, Unity Catalog Metric View DDL (`WITH METRICS LANGUAGE YAML`), and AI/BI Lakeview `.lvdash.json` definitions as primary, upload SQL scripts to Databricks Workspace, publish Lakeview dashboards via API, and mirror the exact Medallion + DQ Quarantine + SCD Type 2 pipeline in DuckDB TPC-H whenever Databricks Free Edition Serverless Warehouse (`225e9fd2d531a67a`) hits transient capacity limits (`Cannot create the resource, please try again later`) or token expiry.
+- **Why:** Preserves `$0` cost and deterministic CI/CD reproducibility without blocking on Free Edition pool capacity.

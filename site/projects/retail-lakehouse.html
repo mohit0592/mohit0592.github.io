@@ -85,13 +85,15 @@ $$;</pre>
       }));
 
       PortfolioCharts.render("chart-region", (p) => ({
-        xAxis: { type: "category", data: d.metric_view_by_region.map((x) => x.region_name), axisLabel: { color: p.muted } },
+        grid: { bottom: 48, left: 52, right: 20, top: 30 },
+        xAxis: { type: "category", data: d.metric_view_by_region.map((x) => x.region_name), axisLabel: { color: p.muted, interval: 0, rotate: 15 } },
         yAxis: { type: "value", name: "$M", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
         series: [{ name: "Net Revenue ($M)", type: "bar", data: d.metric_view_by_region.map((x) => x.net_revenue_musd), itemStyle: { color: p.purple } }],
       }));
 
       PortfolioCharts.render("chart-sla", (p) => ({
-        xAxis: { type: "category", data: d.sla_by_mode.map((x) => x.ship_mode), axisLabel: { color: p.muted } },
+        grid: { bottom: 48, left: 52, right: 20, top: 30 },
+        xAxis: { type: "category", data: d.sla_by_mode.map((x) => x.ship_mode), axisLabel: { color: p.muted, interval: 0, rotate: 15 } },
         yAxis: { type: "value", name: "On-Time %", axisLabel: { color: p.muted }, splitLine: { lineStyle: { color: p.grid } } },
         series: [{ name: "On-Time SLA %", type: "bar", data: d.sla_by_mode.map((x) => x.on_time_pct), itemStyle: { color: p.green } }],
       }));
